@@ -8,6 +8,6 @@ JAMS is a package in R for processing "microbiology" sequencing data. This means
 3) Whole genome sequencing of bacterial isolates
 4) Bacterial isolate transcriptomics
 
-To get useful results from microbiological sequencing, JAMS will handle the two phases of an analysis which are, namely, i) determining the quantity and qualities within a sample, and ii) determining statistical differences between samples. 
+To get useful results from microbiological sequencing, JAMS will handle the two phases of an analysis which are, namely, i) determining the quantity and qualities of both taxonomic and functional information **within** a sample, and ii) determining statistical differences **between** samples. 
 
 These two phases are dealt with with two separate command-line executables which run on Linux systems with R. JAMSalpha takes as input sequencing reads or contigs for a single sample and yields, in addition to a report, a single file (samplename.jams) pertaining to that sample. Statistical analysis between samples can then be achieved with using the JAMSbeta executable to generate heatmaps, relative abundance plots, ordination plots and comparative alpha diversity plots, among others.
