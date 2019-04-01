@@ -18,7 +18,7 @@ Reads, either paired or unpaired, can also be supplied in a tarball in lieu of <
 
 `JAMSalpha -t /path/to/Sample_reads.tar.gz ...`
 
-Alternatively, if there reads are deposited in [GenBank's SRA](https://www.ncbi.nlm.nih.gov/sra) and have a valid run accession number, then you can supply only the accession number, as shown below. JAMS will download the reads and figure out if they are paired or unpaired.
+Alternatively, to use reads which are deposited in [GenBank's SRA](https://www.ncbi.nlm.nih.gov/sra) and have a valid run accession number, supply only the accession number, as shown below. JAMS will download the reads and figure out if they are paired or unpaired.
 
 `JAMSalpha -g SRR12345678 ...`
 
@@ -32,9 +32,9 @@ Please note that in this case, specifically on Biowulf, you must redirect the NC
 
 This will dump all intermediate SRA files to /scratch when JAMS is downloading reads from SRA. If this is not done, your $HOME folder will run out of space pretty fast.
 
-The default sequencing chemistry is assumed to be Illumina paired-end. Alternatively, an Illumina mate-pair library can be used by flagging -S illuminamp , and Ion Torrent reads can be used with -S iontorrent.
+The default sequencing chemistry is assumed to be Illumina paired-end. Alternatively, an Illumina mate-pair library can be used by flagging -S illuminamp , and Ion Torrent reads can be taken with -S iontorrent.
 
-Finally, one can supply contigs as input to JAMSalpha, in place of sequencing reads. In this case, there will be no assembly, and a sequencing depth of 1x will be computed. Using contigs as input to JAMS can be useful for a quick functional and taxonomic annotation of contigs or complete or draft genomes, for downstream isolate or strain comparison with JAMSbeta. Use of -c for contigs will lead to any read inputs being ignored and assembly being omitted.
+Finally, one can supply pre-assembled contigs as input to JAMSalpha, in place of sequencing reads. In this case, there will be no assembly, and a sequencing depth of 1x will be computed. Using contigs as input to JAMS can be useful for a quick functional and taxonomic annotation of complete or draft genomes for downstream isolate or strain comparison with JAMSbeta. Use of -c for contigs will lead to any read inputs being ignored and assembly being omitted.
 
 `JAMSalpha -c /path/to/mycontigs.fasta`
 
@@ -50,7 +50,7 @@ Choose an output folder:
 
 `JAMSalpha -o /path/to/output ...`
 
-Choose a prefix for the sample. All files output by JAMSalpha will bear this prefix. JAMS sample prefixes **must be unique** when comparing between samples using JAMSbeta, so choose your prefixes wisely. There are no length restrictions, but prefix must begin with a letter and may contain only letters or numbers. Though not imperative, it is good practice to avoid underscores (_) and hyphens (-). Good examples are: S23day6Swamp and T6dupSub2000; but 23-6 or Sam_16_before_I_repeated_with_dose+6 are terrible choices.
+Choose a prefix for the sample. All files output by JAMSalpha will bear this prefix. JAMS sample prefixes **must be unique** when comparing between samples using JAMSbeta, so choose your prefixes wisely. There are no length restrictions, but a prefix must begin with a letter and may contain only letters or numbers. Though not imperative, it is good practice to avoid underscores (_) and hyphens (-). Good examples are: S23day6Swamp and T6dupSub2000; but 23-6 or Sam_16_before_I_repeated_with_dose+6 are terrible choices.
 
 `JAMSalpha -p S12day25 ...`
 
@@ -58,9 +58,13 @@ The kind of sample must also be set using the -A flag. Choose between metagenome
 
 `JAMSalpha -A metagenome ...`
 
-If the metagenomic sample is associated with a host species, reads pertaining to the host species will be filtered out by alignment to the host genome before assembly into contigs. The JAMS-formatted database contains compiled bowtie2 indices of the genomes of _Homo sapiens_ and _Mus musculus_. Setting -H to human or mouse will filter out reads belonging to these hosts, accordingly. 
+If the metagenomic sample is associated with a host species, reads pertaining to the host species will be filtered out by alignment to the host genome before assembly into contigs. The JAMS-formatted database contains compiled bowtie2 indices of the genomes of _Homo sapiens_ and _Mus musculus_. Setting -H to human or mouse will filter out reads belonging to these hosts, accordingly. If the sample is non-host associated (like from the environment, for example), set -H none.
 
 `JAMSalpha -H human`
 
 The number of threads for parallel processing can be set by -x. If omitted, it will default to the number of CPUs available on the system, and on Biowulf, to the number of CPUs allocated for the job ($SLURM_CPUS_PER_TASK).
+
+By default, if on Biowulf, the predicted proteome of each sample will be functionally annotated using [Interproscan](https://github.com/ebi-pf-team/interproscan/wiki). This is computationally very intensive and on Biowulf, parallel jobs will be automatically launched and their results harvested by JAMSalpha. This is done through the [Interproscan module on NIH HPC](https://hpc.nih.gov/apps/interproscan.html) which allocates jobs to the quick partition. While these jobs are running, JAMSalpha continue will doing other stuff, like getting sequencing coverage depth and blasting specific databases. Usually, the Interproscan jobs will have finished by then and the results harvested and integrated. If the jobs are not yet finished, JAMSalpha will wait 5 minutes and try again. It will do this for up to 50 instances until giving up. If you do not wish to have Interproscan data for a sample, use flag -n to skip it, even if Interproscan is available. Running this version of JAMSalpha outside Biowulf will lead to Interproscan being skipped automatically, even if -n is omitted.
+
+`JAMSalpha -n ... #skips Interproscan, even if available.`
 
