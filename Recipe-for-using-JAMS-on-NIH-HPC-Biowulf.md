@@ -75,12 +75,14 @@ JAMSalpha -o /path/to/outdir -f Sample1_R1.fastq -r Sample1_R2.fastq -d /path/to
 ```
 
 For Illumina reads in a tarball for whole genome sequencing of a bacterial isolate with output to the current directory:
-
-`JAMSalpha -t Isolate_reads.tar.gz -A isolate -d /path/to/JAMSdb -p Isolate3`
-
+```
+JAMSalpha -t Isolate_reads.tar.gz -A isolate -d /path/to/JAMSdb -p Isolate3
+```
 For a mouse-associated metatranscriptome with reads deposited in GenBank SRA
 
-`JAMSalpha -A metatranscriptome -H mouse -g SRR8670202 -d /path/to/JAMSdb -p MouseMetaRNA1`
+```
+JAMSalpha -A metatranscriptome -H mouse -g SRR8670202 -d /path/to/JAMSdb -p MouseMetaRNA1
+```
 
 ## Resources and launching swarms
 
@@ -103,11 +105,13 @@ makeswarmJAMS -o <path/to/outdir> -r </path/to/rawreads> -s [human|mouse|none] -
 This will generate a swarm file automatically for running JAMSalpha on all the reads. Caveat: read filenames must be in the format Prefix_R1.fastq(.gz), or Prefix_reads.tar.gz for generating a .swarm file with -p Prefix as the prefix. Be mindful NOT to include non-unique prefixed filenames, as using this method assumes a prefix is the first syllable of the read before an underscore. So Prefix_1_R1.fastq and Prefix_2_R1.fastq would generate redundant prefixes. To avoid this, use a single underscore in input read or contig filenames. If this is not possible, build the swarm file manually, or edit the automatically generated swarm file to make prefixes unique.
 
 Once the swarm file is checked, you can launch the swarm manually, but for a larger number of samples (>25) it is advised to break the swarm file into chunks of no more than 15 and launch them serially with subsequent swarms being dependent on the completion of the previous one. This can also be automatically done by using the useful script **bootstrapswarm**.
-
-`bootstrapswarm -s JAMS.swarm -l 15 -t 48 -m 96 -g 750 -w R`
+```
+bootstrapswarm -s JAMS.swarm -l 15 -t 48 -m 96 -g 750 -w R
+```
 
 This will launch the swarm file in chunks of 15 samples at a time (don't go too over this value, as it may overwhelm Interproscan causing a backlog), using 48 CPUs per sample and 750 Gb of lscratch space for enhancing speed bu keeping intermediate files on lscratch. Don't forget to include -w R for loading module R.
 
 If launching a swarm job manually (1-20 samples only), a reasonable request might be:
-
-`swarm -g 96 -t 48 --time 22:00:00 --module R -f JAMS.swarm`
+```
+swarm -g 96 -t 48 --time 22:00:00 --module R -f JAMS.swarm
+```
