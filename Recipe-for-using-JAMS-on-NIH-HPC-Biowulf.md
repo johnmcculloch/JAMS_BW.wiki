@@ -24,11 +24,11 @@ Alternatively, to use reads which are deposited in [GenBank's SRA](https://www.n
 
 Please note that in this case, specifically on Biowulf, you must redirect the NCBI SRA cache from the default $HOME directory to /scratch by symlinking as below:
 
-`mkdir -p /home/$USER/ncbi/public`
-
-`mkdir -p /scratch/$USER/SRAcache`
-
-`ln -s /scratch/$USER/SRAcache /home/$USER/ncbi/public/sra`
+```
+mkdir -p /home/$USER/ncbi/public
+mkdir -p /scratch/$USER/SRAcache
+ln -s /scratch/$USER/SRAcache /home/$USER/ncbi/public/sra
+```
 
 This will dump all intermediate SRA files to /scratch when JAMS is downloading reads from SRA. If this is not done, your $HOME folder will run out of space pretty fast.
 
