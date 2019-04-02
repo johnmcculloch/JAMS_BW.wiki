@@ -86,9 +86,20 @@ For a mouse-associated metatranscriptome with reads deposited in GenBank SRA
 Depending on sequencing depth and on the complexity of the metagenome a full JAMSalpha run should take between 3 and 6 hours for each sample on Biowulf using 48 cpus and 96G of RAM memory. It is obviously ill-advised to launch a JAMSalpha run interactively, and so a [swarm](https://hpc.nih.gov/apps/swarm.html) file is the method of choice for launching multiple samples concurrently. Below is an example of a JAMSalpha swarm:
 
 `JAMSalpha -o /path/to/outdir -f Sample1_R1.fastq -r Sample1_R2.fastq -d /path/to/JAMSdb -H human -p SampDNA1`
+
 `JAMSalpha -o /path/to/outdir -f Sample1_R1.fastq -r Sample2_R2.fastq -d /path/to/JAMSdb -H human -p SampDNA2`
+
 `JAMSalpha -o /path/to/outdir -f Sample1_R1.fastq -r Sample3_R2.fastq -d /path/to/JAMSdb -H human -p SampDNA3`
+
 `JAMSalpha -o /path/to/outdir -f Sample1_R1.fastq -r Sample4_R2.fastq -d /path/to/JAMSdb -H human -p SampDNA4`
+
 `...`
 
-Building a swarm file for 
+
+Building a swarm file for numerous samples can be tedious, and so JAMS comes with the useful script makeswarmJAMS for building swarms by placing all the reads or contigs in a single directory and generating the swarm with the command:
+
+`makeswarmJAMS -o <path/to/outdir> -r </path/to/rawreads> -s [human|mouse|none] -j [metagenome|metatranscriptome|isolate|isolaternaseq] -d </path/to/JAMSdb>`
+
+This will generate a swarm file automatically for running JAMSalpha on all the reads. Caveat: read filenames must be in the format Prefix_R1.fastq(.gz), or Prefix_reads.tar.gz for generating a .swarm file with -p Prefix as the prefix. Be mindful NOT to include non-unique prefixed filenames, as using this method assumes a prefix is the first syllable of the read before an underscore. So Prefix_1_R1.fastq and Prefix_2_R1.fastq would generate redundant prefixes. To avoid this, use a single underscore in input read or contig filenames. If this is not possible, build the swarm file manually, or edit the automatically generated swarm file to make prefixes unique.
+
+
