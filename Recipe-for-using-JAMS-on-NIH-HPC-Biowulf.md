@@ -71,7 +71,7 @@ By default, if on Biowulf, the predicted proteome of each sample will be functio
 ## Examples
 To launch JAMSalpha for the analysis of a human-associated metagenome, like human fecal sample:
 
-`JAMSalpha -o /path/to/outdir -f Sample_R1.fastq -r Sample_R2.fastq -d /path/to/JAMSdb -H human -p SampDNA1`
+`JAMSalpha -o /path/to/outdir -f Sample1_R1.fastq -r Sample1_R2.fastq -d /path/to/JAMSdb -H human -p SampDNA1`
 
 For Illumina reads in a tarball for whole genome sequencing of a bacterial isolate with output to the current directory:
 
@@ -80,3 +80,15 @@ For Illumina reads in a tarball for whole genome sequencing of a bacterial isola
 For a mouse-associated metatranscriptome with reads deposited in GenBank SRA
 
 `JAMSalpha -A metatranscriptome -H mouse -g SRR8670202 -d /path/to/JAMSdb -p MouseMetaRNA1`
+
+## Resources and launching swarms
+
+Depending on sequencing depth and on the complexity of the metagenome a full JAMSalpha run should take between 3 and 6 hours for each sample on Biowulf using 48 cpus and 96G of RAM memory. It is obviously ill-advised to launch a JAMSalpha run interactively, and so a [swarm](https://hpc.nih.gov/apps/swarm.html) file is the method of choice for launching multiple samples concurrently. Below is an example of a JAMSalpha swarm:
+
+`JAMSalpha -o /path/to/outdir -f Sample1_R1.fastq -r Sample1_R2.fastq -d /path/to/JAMSdb -H human -p SampDNA1`
+`JAMSalpha -o /path/to/outdir -f Sample1_R1.fastq -r Sample2_R2.fastq -d /path/to/JAMSdb -H human -p SampDNA2`
+`JAMSalpha -o /path/to/outdir -f Sample1_R1.fastq -r Sample3_R2.fastq -d /path/to/JAMSdb -H human -p SampDNA3`
+`JAMSalpha -o /path/to/outdir -f Sample1_R1.fastq -r Sample4_R2.fastq -d /path/to/JAMSdb -H human -p SampDNA4`
+`...`
+
+Building a swarm file for 
