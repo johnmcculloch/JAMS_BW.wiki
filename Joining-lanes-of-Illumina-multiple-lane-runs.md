@@ -1,0 +1,1 @@
+Illumina sequencing platforms which have more than one lane per flow cell, or multiple flow cells, will typically spew out fastq files per lane. 
