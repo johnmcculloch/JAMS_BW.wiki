@@ -1,7 +1,4 @@
 
-Assuming you have installed a working version of JAMS, this "recipe", or generic pipeline to analyze sequencing data using JAMS should be useful for most objectives.
-
-## JAMSalpha
 When running JAMSalpha on Biowulf you must be on a node with the R module loaded, as the executable is in R.
 JAMSalpha needs three inputs:
 
