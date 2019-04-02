@@ -96,10 +96,18 @@ Depending on sequencing depth and on the complexity of the metagenome a full JAM
 `...`
 
 
-Building a swarm file for numerous samples can be tedious, and so JAMS comes with the useful script makeswarmJAMS for building swarms by placing all the reads or contigs in a single directory and generating the swarm with the command:
+Building a swarm file for numerous samples can be tedious, and so JAMS comes with the useful script **makeswarmJAMS** for building swarms by placing all the reads or contigs in a single directory and generating the swarm with the command:
 
 `makeswarmJAMS -o <path/to/outdir> -r </path/to/rawreads> -s [human|mouse|none] -j [metagenome|metatranscriptome|isolate|isolaternaseq] -d </path/to/JAMSdb>`
 
 This will generate a swarm file automatically for running JAMSalpha on all the reads. Caveat: read filenames must be in the format Prefix_R1.fastq(.gz), or Prefix_reads.tar.gz for generating a .swarm file with -p Prefix as the prefix. Be mindful NOT to include non-unique prefixed filenames, as using this method assumes a prefix is the first syllable of the read before an underscore. So Prefix_1_R1.fastq and Prefix_2_R1.fastq would generate redundant prefixes. To avoid this, use a single underscore in input read or contig filenames. If this is not possible, build the swarm file manually, or edit the automatically generated swarm file to make prefixes unique.
 
+Once the swarm file is checked, you can launch the swarm manually, but for a larger number of samples (>25) it is advised to break the swarm file into chunks of no more than 15 and launch them serially with subsequent swarms being dependent on the completion of the previous one. This can also be automatically done by using the useful script **bootstrapswarm**.
 
+`bootstrapswarm -s JAMS.swarm -l 15 -t 48 -m 96 -g 750 -w R`
+
+This will launch the swarm file in chunks of 15 samples at a time (don't go too over this value, as it may overwhelm Interproscan causing a backlog), using 48 CPUs per sample and 750 Gb of lscratch space for enhancing speed bu keeping intermediate files on lscratch. Don't forget to include -w R for loading module R.
+
+If launching a swarm job manually (1-20 samples only), a reasonable request might be:
+
+`swarm -g 96 -t 48 --time 22:00:00 --module R -f JAMS.swarm`
