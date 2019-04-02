@@ -68,3 +68,15 @@ By default, if on Biowulf, the predicted proteome of each sample will be functio
 
 `JAMSalpha -n ... #skips Interproscan, even if available.`
 
+## Examples
+To launch JAMSalpha for the analysis of a human-associated metagenome, like human fecal sample:
+
+`JAMSalpha -o /path/to/outdir -f Sample_R1.fastq -r Sample_R2.fastq -d /path/to/JAMSdb -H human -p SampDNA1`
+
+For Illumina reads in a tarball for whole genome sequencing of a bacterial isolate with output to the current directory:
+
+`JAMSalpha -t Isolate_reads.tar.gz -A isolate -d /path/to/JAMSdb -p Isolate3`
+
+For a mouse-associated metatranscriptome with reads deposited in GenBank SRA
+
+`JAMSalpha -A metatranscriptome -H mouse -g SRR8670202 -d /path/to/JAMSdb -p MouseMetaRNA1`
