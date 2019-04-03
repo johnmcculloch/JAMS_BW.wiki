@@ -105,7 +105,7 @@ Once the swarm file is checked, you can launch the swarm manually, but for a lar
 bootstrapswarm -s JAMS.swarm -l 15 -t 48 -m 96 -g 750 -w R
 ```
 
-This will launch the swarm file in chunks of 15 samples at a time (don't go too over this value, as it may overwhelm Interproscan causing a backlog), using 48 CPUs per sample and 750 Gb of lscratch space for enhancing speed bu keeping intermediate files on lscratch. Don't forget to include -w R for loading module R.
+This will launch the swarm file in chunks of 15 samples at a time (don't go too over this value, as it may overwhelm Interproscan causing a backlog), using 48 CPUs per sample and 750 Gb of lscratch space for enhancing speed but keeping intermediate files on lscratch. Don't forget to include -w R for loading module R.
 
 If launching a swarm job manually (1-20 samples only), a reasonable request might be:
 ```
