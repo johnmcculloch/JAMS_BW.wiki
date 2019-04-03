@@ -12,3 +12,4 @@ To get useful results from microbiological sequencing, JAMS will handle the two 
 
 These two phases are dealt with with two separate command-line executables which run on Linux systems with R. [JAMSalpha](https://github.com/johnmcculloch/JAMS_BW/wiki/JAMSalpha) takes as input sequencing reads or contigs for a single sample and yields, in addition to a report, a single file (samplename.jams) pertaining to that sample. Statistical analysis **between** samples can then be achieved with using the JAMSbeta executable to generate heatmaps, relative abundance plots, ordination plots and comparative alpha diversity plots, among others.
 
+![](![](https://github.com/johnmcculloch/JAMS_BW/wiki/wikimedia/Jab.png))
