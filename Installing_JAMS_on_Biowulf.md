@@ -27,5 +27,5 @@ Once this is done and you can install stuff on Biowulf via Linuxbrew, then clone
 ```
 mkdir -p $HOME/bin
 cd $HOME/bin
-git clone 
+git clone https://github.com/johnmcculloch/JAMS_BW.git 
 ```
