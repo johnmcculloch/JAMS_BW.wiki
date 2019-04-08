@@ -1,7 +1,7 @@
 # JAMS - Just a Microbiology System
 ### The version in this repository is for use on [NIH HPC](https://hpc.nih.gov) systems only. A version for generic Linux systems is coming out soon.
 
-Instructions on how to install JAMS on Biowulf can be found here.
+Instructions on [how to install JAMS on Biowulf can be found here.](https://github.com/johnmcculloch/JAMS_BW/wiki/Installing_JAMS_on_Biowulf)
 
 JAMS is a package in R for processing "microbiology" sequencing data. This means you can use it, for instance, for the following applications:
 
