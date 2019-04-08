@@ -61,10 +61,15 @@ swarm -g 32 -t 8 --time 6:00:00 --partition=norm --module R -f installJAMS.swarm
 
 This should have created symlinks to the following executables:
 [JAMSalpha](https://github.com/johnmcculloch/JAMS_BW/wiki/JAMSalpha)
+
 JAMSbeta
+
 joinlanesIlluminaBaseSpaceProject
+
 makeswarmJAMS
+
 bootstrapswarm
+
 bankit
 
 ## Upgrading JAMS
