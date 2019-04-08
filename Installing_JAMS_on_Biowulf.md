@@ -72,6 +72,7 @@ To upgrade JAMS once newer versions have been pushed to GitHub, simply do the fo
 ```
 module load R
 cd $HOME/bin/JAMSBW
+git pull
 R
 ```
 Then, within R, install the package locally. You will most likely get prompted as to which dependencies you would like to update. Avoid updating package openssl. I find an installation will usually stall on openssl and the latest version is not a _sine qua non_ for JAMS.
