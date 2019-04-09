@@ -111,3 +111,6 @@ If launching a swarm job manually (1-20 samples only), a reasonable request migh
 ```
 swarm -g 96 -t 48 --time 22:00:00 --module R -f JAMS.swarm
 ```
+
+## What do you get?
+Lots of goodies. Learn about the standard JAMSalpha output and how to interpret results.
