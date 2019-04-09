@@ -42,24 +42,26 @@ mkdir -p /data/$USER/rlibs
 echo "export R_LIBS=$R_LIBS:/data/$USER/rlibs:~/R/x86_64-pc-linux-gnu-library/3.5/" >> $HOME/.bash_profile
 source $HOME/.bash_profile
 ```
+At this point, we are ready to install JAMS by running the JAMSinstaller_BW script. This can either be done interactively, **after loading the R module**, or by launching a swarm. The latter might be more advisable as the script will install **all** R package and Linuxbrew dependencies, and that may take longer or not quite so long based on which packages might already be on your Biowulf. 
 
-Now, cd into the folder where you cloned JAMS_BW and run the installation script **after loading the R module**
-```
-module load R
-cd $HOME/bin/JAMS_BW
-./JAMSinstaller_BW
-```
+Below are recipes for both methods, so choose one only.
 
-Be patient. All the R dependencies and then the Linuxbrew dependencies will be installed. As this can take quite long, you can alternatively run the three commands above as an swarm script:
 ```
+#Swarm-based method for installing JAMS. This method will continue to install JAMS even if you log off.
 #create a one-liner swarm
 echo "$HOME/bin/JAMS_BW/JAMSinstaller_BW" > installJAMS.swarm
 
 #launch the swarm with reasonable resources
 swarm -g 32 -t 8 --time 6:00:00 --partition=norm --module R -f installJAMS.swarm
-``` 
 
-This should have created symlinks to the executables:
+#ALTERNATIVELY, YOU CAN DO THIS:
+#Interactive method. This method requires you to stay on the session until JAMS has finished installing.
+module load R
+cd $HOME/bin/JAMS_BW
+./JAMSinstaller_BW
+```
+
+By the time the installing script has finished, it should have created symlinks to the executables:
 
 [JAMSalpha](https://github.com/johnmcculloch/JAMS_BW/wiki/JAMSalpha)
 
