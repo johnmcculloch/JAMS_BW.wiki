@@ -59,7 +59,8 @@ echo "$HOME/bin/JAMS_BW/JAMSinstaller_BW" > installJAMS.swarm
 swarm -g 32 -t 8 --time 6:00:00 --partition=norm --module R -f installJAMS.swarm
 ``` 
 
-This should have created symlinks to the following executables:
+This should have created symlinks to the executables:
+
 [JAMSalpha](https://github.com/johnmcculloch/JAMS_BW/wiki/JAMSalpha)
 
 JAMSbeta
@@ -71,6 +72,15 @@ makeswarmJAMS
 bootstrapswarm
 
 bankit
+
+## Fast test
+You can quickly test JAMSalpha by running an isolate on GenBank with the code:
+```
+sinteractive --cpus-per-task=32 --mem=50G
+module load R
+JAMSalpha -d /path/to/JAMSdb -a GCA_000969225.1 -H none -A isolate -n -p FCFHV36
+```
+This should yield the standard JAMSalpha output for the full genome of _Staphylococcus aureus_ strain FCFHV36 to the current directory in around 10-15 minutes.
 
 ## Upgrading JAMS
 To upgrade JAMS once newer versions have been pushed to GitHub, simply do the following:
