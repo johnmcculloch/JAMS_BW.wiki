@@ -56,7 +56,9 @@ The kind of sample must also be set using the -A flag. Choose between metagenome
 
 If the metagenomic sample is associated with a host species, reads pertaining to the host species will be filtered out by alignment to the host genome before assembly into contigs. The JAMS-formatted database contains compiled bowtie2 indices of the genomes of _Homo sapiens_ and _Mus musculus_. Setting -H to human or mouse will filter out reads belonging to these hosts, accordingly. If the sample is non-host associated (like from the environment, for example), set -H none.
 
-`JAMSalpha -H human`
+`JAMSalpha -H human ...`
+
+If, however, the associated host for the microbiome is something other than _Homo sapiens_ or _Mus musculus_, then JAMSalpha will download a specified host complete genome and build a bowtie2 index automatically in order to filter out reads. You can specify an alternative host by species name, or by NCBI species taxonomy ID. Setting the host species to Rhesus macaque (_Macaca mulatta_), for instance, can be achieved by using the binomial species name (with underscore instead of space) or with the NCBI taxid for the species, 9544. NCBI taxonomies and taxids can be searched for on the [NCBI taxonomy website].(https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=9544&lvl=3&lin=f&keep=1&srchmode=1&unlock)
 
 The number of threads for parallel processing can be set by -x. If omitted, it will default to the number of CPUs available on the system, and on Biowulf, to the number of CPUs allocated for the job ($SLURM_CPUS_PER_TASK).
 
