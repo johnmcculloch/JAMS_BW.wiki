@@ -119,8 +119,3 @@ swarm -g 96 -t 48 --time 22:00:00 --module R -f JAMS.swarm
 ## What do you get?
 Lots of goodies. [Learn about the standard JAMSalpha output and how to interpret results](https://github.com/johnmcculloch/JAMS_BW/wiki/JAMSalpha_output)
 
-
-
-- [x] Write the press release
-- [ ] Update the website
-- [ ] Contact the media
