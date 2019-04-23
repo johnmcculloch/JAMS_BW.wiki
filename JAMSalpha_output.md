@@ -49,3 +49,5 @@ FCFHV36_JAMS
 ├── GCA_000969225.1.fasta
 └── .RData
 ```
+
+Note that an R session image (.RData) is saved within the sample folder, meaning that it is possible to access all the intermediate objects for the JAMSalpha run, by just loading the image into an R or RStudio session.
