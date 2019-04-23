@@ -8,6 +8,10 @@ Once the JAMSalpha pipeline has completed, _five_ things should have been genera
 4. A tarball with any reads (if any) used for contig assembly, if applicable.
 5. A [pdf file with the complete report for the JAMSalpha analysis](https://github.com/johnmcculloch/JAMS_BW/wiki/wikimedia/SRR3656745sub120M_JAMSalpha_report.pdf).
 
+The JAMSalpha pdf report gives a bird's eye view of the characteristics of the sample.
+
+![](https://github.com/johnmcculloch/JAMS_BW/wiki/wikimedia/JAMSalphaPareto.png)
+
 ```
 #For instance, the command
 JAMSalpha -a GCA_000969225.1 -d /path/to/your/JAMSdb -p FCFHV36 -A isolate -n
