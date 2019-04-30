@@ -40,7 +40,7 @@ Finally, one can supply pre-assembled contigs as input to JAMSalpha, in place of
 
 #### 2\. A JAMS-formatted database
 
-The JAMS-formatted database is a directory containing all the databases available for JAMS to determine the taxonomy of assembled sequences, plus 16S sequences and some functional blast-based analyses, such as antibiotic resistance genes, in addition to built indices for the genomes of _Homo sapiens_ and _Mus musculus_. These are used for filtering out reads coming from host species when analyzing host-associated microbiomes. The JAMS-formatted database must have a specific structure detailed here, and a fully funcitonal, ready-made JAMS database can be dowloaded from here. The total size is of ~45 Gb, so make sure you have enough space to harbour it in your /data folder. Point to the JAMS-formatted database on JAMSalpha with the -d flag:
+The JAMS-formatted database is a directory containing all the databases available for JAMS to determine the taxonomy of assembled sequences, plus 16S sequences and some functional blast-based analyses, such as antibiotic resistance genes, in addition to built indices for the genomes of _Homo sapiens_ and _Mus musculus_. These are used for filtering out reads coming from host species when analyzing host-associated microbiomes. The JAMS-formatted database must have a specific structure detailed here, and a fully funcitonal, ready-made JAMS database can be dowloaded from [here](https://hpc.nih.gov/~mccullochja/JAMSdb32_1553224440.tar.gz). The total size is of ~45 Gb, so make sure you have enough space to harbour it in your /data folder. Point to the JAMS-formatted database on JAMSalpha with the -d flag:
 
 `JAMSalpha -d /path/to/JAMSdb ...`
 
