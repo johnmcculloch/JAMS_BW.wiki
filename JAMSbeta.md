@@ -6,6 +6,8 @@
 
 Metadata is information describing the characteristics of each sample. JAMSbeta can accept metadata either as an OpenOffice (Excel) spreadsheet (.xlsx), or as tab separated text files (.tsv). There are a few rules for JAMS-format metadata. Metadata fed to JAMS actually comprises of two sets of information:
 1. A phenotype table (phenotable)
-This is simply
+
+This a table mapping sample names to their characteristics. **Sample names must match their .jams files prefixes.** On the phenotable they must  
 2. A phenotype class description table (phenolabels)
+
 This is simply
