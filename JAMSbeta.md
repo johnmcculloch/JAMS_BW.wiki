@@ -20,7 +20,9 @@ This is simply a table explaining what **kind** of data is in each phenotable co
 | subsettable | A subsettable column is necessarily a column with **discrete** data, but JAMS will be able to subset the data by each class within that column. |
 | Sample | There must be a **single column with the sample prefixes**, and it must be named "Sample" on "Var_label" and described as "Sample" on "Var_type" |
 
-
+| Example of a "phenolabels" table |
+| :-------------------: |
+| ![](https://github.com/johnmcculloch/JAMS_BW/wiki/wikimedia/metadata_phenolabels.png)|
 
 
  
