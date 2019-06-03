@@ -4,7 +4,7 @@
 | ------------------------------------------------------------------------------
 | ![](https://github.com/johnmcculloch/JAMS_BW/wiki/wikimedia/metadata_doodle.png)
 
-Metadata is information describing the characteristics of each sample. JAMSbeta can accept metadata either as an OpenOffice (Excel) spreadsheet (.xlsx), or as tab separated text files (.tsv). There are a few rules for JAMS-format metadata. Metadata fed to JAMS actually comprises of two sets of information:
+Metadata is information describing the characteristics of each sample. JAMSbeta can accept metadata either as a [LibreOffice](https://www.libreoffice.org/) (Excel) spreadsheet (.xlsx), or as tab separated text files (.tsv). There are a few rules for JAMS-format metadata. Metadata fed to JAMS actually comprises of two sets of information:
 1. A phenotype table (phenotable)
 
 This a table mapping sample names to their characteristics. **Sample names must match their .jams files prefixes.** On the phenotable the list of sample prefixes must be under a column named "Sample". All other columns can contain any other metadata. There can be however many columns necessary or desired. The columns can be named anything. The **nature** of the data contained in each column is described in the _phenolabels_ table (see below).
@@ -25,5 +25,5 @@ This is simply a table explaining what **kind** of data is in each phenotable co
 | ![](https://github.com/johnmcculloch/JAMS_BW/wiki/wikimedia/metadata_phenotable.png) | ![](https://github.com/johnmcculloch/JAMS_BW/wiki/wikimedia/metadata_phenolabels.png)|
 
 <p align="center">
-   <i> If using a spreadsheet application such as LibreOffice or Excel, note that phenotable is on Sheet1 and phenolabels is on Sheet2 of the same spreadsheet <\i>
+   <i> If using a spreadsheet application such as [LibreOffice](https://www.libreoffice.org/) or Excel, note that phenotable is on Sheet1 and phenolabels is on Sheet2 of the same spreadsheet <\i>
 </p>
