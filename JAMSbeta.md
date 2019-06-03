@@ -18,6 +18,9 @@ This is simply a table explaining what **kind** of data is in each phenotable co
 | discrete | Classes in this column are discrete, i.e. belong to distinct, non-continuous categories, such as belonging to a group, such as "cage", "health status", "day", etc. |
 | continuous | The column contains numeric data which is continuous, i.e. can be interpolated between values, such as concentrations, measurements, volumes, etc. |
 | subsettable | A subsettable column is necessarily a column with **discrete** data, but JAMS will be able to subset the data by each class within that column. |
+| Sample | There must be a **single column with the sample prefixes**, and it must be named "Sample" on "Var_label" and described as "Sample" on "Var_type" |
+
+
 
 
  
