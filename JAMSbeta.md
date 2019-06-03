@@ -25,5 +25,5 @@ This is simply a table explaining what **kind** of data is in each phenotable co
 | ![](https://github.com/johnmcculloch/JAMS_BW/wiki/wikimedia/metadata_phenotable.png) | ![](https://github.com/johnmcculloch/JAMS_BW/wiki/wikimedia/metadata_phenolabels.png)|
 
 <p align="center">
-   <i> If using a spreadsheet application such as [LibreOffice](https://www.libreoffice.org/) or Excel, note that phenotable is on Sheet1 and phenolabels is on Sheet2 of the same spreadsheet <\i>
+   <i> If using a spreadsheet application such as <a href="www.libreoffice.org">LibreOffice</a> or Excel, note that phenotable is on Sheet1 and phenolabels is on Sheet2 of the same spreadsheet <\i>
 </p>
