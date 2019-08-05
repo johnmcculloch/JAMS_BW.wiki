@@ -12,7 +12,7 @@ mkdir -p /data/$USER/.linuxbrew
 ln -s /data/$USER/.linuxbrew $HOME/.linuxbrew
 
 #Load GCC module needed
-module load gcc/8.2.0
+module load gcc/9.1.0
 
 #Install Brew by pasting this command. Follow the instructions that come up on your screen
 sh -c "$(curl -fsSL https://raw.githubusercontent.com/Linuxbrew/install/master/install.sh)"
@@ -49,7 +49,7 @@ Below are recipes for both methods, so choose one only.
 ```
 #Swarm-based method for installing JAMS. This method will continue to install JAMS even if you log off.
 #create a one-liner swarm
-echo "$HOME/bin/JAMS_BW/JAMSinstaller_BW" > installJAMS.swarm
+echo "$HOME/bin/JAMS_BW/JAMSinstaller_BW --install" > installJAMS.swarm
 
 #launch the swarm with reasonable resources
 swarm -g 32 -t 8 --time 6:00:00 --partition=norm --module R -f installJAMS.swarm
