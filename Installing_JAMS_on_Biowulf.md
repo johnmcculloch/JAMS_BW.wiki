@@ -17,6 +17,16 @@ ln -s ../Homebrew/bin/brew ~/.linuxbrew/bin
 eval $(~/.linuxbrew/bin/brew shellenv)
 ```
 
+It is recommended that your own R be installed on your Biowulf account via Linuxbrew, and that that be used rather than the R module via "module load R". So, before installing JAMS, install R on your Biowulf account by doing:
+```
+#Get on an interactive session if you are not already on one.
+sinteractive -c 8 --mem=16G
+
+#Install R
+brew update
+brew install gcc@8 R
+```
+
 Once this is done and you can install stuff on Biowulf via Linuxbrew, then clone this repository to your $HOME/bin folder. If you do not have a $HOME/bin folder, create one and add it to your $PATH. For the time being JAMS will be installed using an R script, which will create symlinks for the JAMS executables in your $HOME/bin folder.
 
 ```
@@ -25,13 +35,6 @@ cd $HOME/bin
 git clone https://github.com/johnmcculloch/JAMS_BW.git 
 ```
 
-If you haven't already, add a directory in your /data folder to the R_LIBS variable, so that all JAMS R dependencies will install to your /data folder and not your /home folder or some unwritable location.
-
-```
-mkdir -p /data/$USER/rlibs
-echo "export R_LIBS=$R_LIBS:/data/$USER/rlibs:~/R/x86_64-pc-linux-gnu-library/3.5/" >> $HOME/.bash_profile
-source $HOME/.bash_profile
-```
 At this point, we are ready to install JAMS by running the JAMSinstaller_BW script. This can either be done interactively, **after loading the R module**, or by launching a swarm. The latter might be more advisable as the script will install **all** R package and Linuxbrew dependencies, and that may take longer or not quite so long based on which packages might already be on your Biowulf. 
 
 Below are recipes for both methods, so choose one only.
@@ -46,9 +49,8 @@ swarm -g 32 -t 8 --time 6:00:00 --partition=norm --module R -f installJAMS.swarm
 
 #ALTERNATIVELY, YOU CAN DO THIS:
 #Interactive method. This method requires you to stay on the session until JAMS has finished installing.
-module load R
 cd $HOME/bin/JAMS_BW
-./JAMSinstaller_BW
+./JAMSinstaller_BW --install
 ```
 
 By the time the installing script has finished, it should have created symlinks to the executables:
@@ -69,7 +71,6 @@ bankit
 You can quickly test JAMSalpha by running an isolate on GenBank with the code:
 ```
 sinteractive --cpus-per-task=32 --mem=50G
-module load R
 JAMSalpha -d /path/to/JAMSdb -a GCA_000969225.1 -H none -A isolate -n -p FCFHV36
 ```
 This should yield the standard JAMSalpha output for the full genome of _Staphylococcus aureus_ strain FCFHV36 to the current directory in around 10-15 minutes.
