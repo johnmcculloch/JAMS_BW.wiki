@@ -3,8 +3,8 @@
 JAMS is an R package, however, it relies on several bioinformatics tools for tasks such as assembling reads, aligning to a host-species genome and getting taxonomic classification of contigs. All non-R dependencies for running JAMS are on [Linuxbrew](https://docs.brew.sh/Homebrew-on-Linux). To get Linuxbrew installed safely on your Biowulf account (without yielding software conflicts or overflowing your quota), follow the steps below. If you already have Linuxbrew working on your Biowulf session you can skip this part.
 
 ```
-#Get on a node, because some dependencies will get compiled from source.
-sinteractive --mem=16G --cpus-per-task=8
+#Get on a node, because some dependencies will get compiled from source. Also, we have found that installing JAMS while on a x2650 node makes it more compatible across other Biowulf node types.
+sinteractive --mem=16G --cpus-per-task=8 --constraint=x2650
 
 #Symlink the Linuxbrew folder from your /home to your /data, or else your home folder will fill up pretty quickly
 cd $HOME
@@ -20,11 +20,12 @@ eval $(~/.linuxbrew/bin/brew shellenv)
 It is recommended that your own R be installed on your Biowulf account via Linuxbrew, and that that be used rather than the R module via "module load R". So, before installing JAMS, install R on your Biowulf account by doing:
 ```
 #Get on an interactive session if you are not already on one.
-sinteractive -c 8 --mem=16G
+sinteractive -c 8 --mem=16G --constraint=x2650
 
 #Install R
+brew tab brewsci/bio
 brew update
-brew install gcc@8 R
+brew install gcc@8 libxml2 R
 ```
 
 Once this is done and you can install stuff on Biowulf via Linuxbrew, then clone this repository to your $HOME/bin folder. If you do not have a $HOME/bin folder, create one and add it to your $PATH. For the time being JAMS will be installed using an R script, which will create symlinks for the JAMS executables in your $HOME/bin folder.
