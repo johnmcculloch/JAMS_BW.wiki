@@ -46,7 +46,7 @@ Below are recipes for both methods, so choose one only.
 echo "$HOME/bin/JAMS_BW/JAMSinstaller_BW --install" > installJAMS.swarm
 
 #launch the swarm with reasonable resources
-swarm -g 32 -t 8 --time 6:00:00 --partition=norm --module R -f installJAMS.swarm
+swarm -g 32 -t 8 --time 6:00:00 --partition=norm --constraint=x2650 -f installJAMS.swarm
 
 #ALTERNATIVELY, YOU CAN DO THIS:
 #Interactive method. This method requires you to stay on the session until JAMS has finished installing.
@@ -58,15 +58,11 @@ By the time the installing script has finished, it should have created symlinks 
 
 [JAMSalpha](https://github.com/johnmcculloch/JAMS_BW/wiki/JAMSalpha)
 
-JAMSbeta
+[JAMSbeta](https://github.com/johnmcculloch/JAMS_BW/wiki/JAMSalpha)
 
-joinlanesIlluminaBaseSpaceProject
+JAMSmakeswarm
 
-makeswarmJAMS
-
-bootstrapswarm
-
-bankit
+JAMSbankit
 
 ## Fast test
 You can quickly test JAMSalpha by running an isolate on GenBank with the code:
@@ -79,13 +75,9 @@ This should yield the standard JAMSalpha output for the full genome of _Staphylo
 ## Upgrading JAMS
 To upgrade JAMS once newer versions have been pushed to GitHub, simply do the following:
 ```
-module load R
+#Get on an interactive session if you are not already on one.
+sinteractive -c 8 --mem=16G --constraint=x2650
 cd $HOME/bin/JAMSBW
 git pull
-R
-```
-Then, within R, install the package locally. You will most likely get prompted as to which dependencies you would like to update. Avoid updating package openssl. I find an installation will usually stall on openssl and the latest version is not a _sine qua non_ for JAMS.
-
-```
-> devtools::install()
+./JAMSinstaller_BW --install
 ```
