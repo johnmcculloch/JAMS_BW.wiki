@@ -25,7 +25,9 @@ sinteractive -c 8 --mem=16G --constraint=x2650
 #Install R
 brew tab brewsci/bio
 brew update
-brew install gcc@8 libxml2 R
+brew install --force-bottle fontconfig pango
+brew install gcc@8 libxml2 hdf5 xml2 
+brew install R
 ```
 
 Once this is done and you can install stuff on Biowulf via Linuxbrew, then clone this repository to your $HOME/bin folder. If you do not have a $HOME/bin folder, create one and add it to your $PATH. For the time being JAMS will be installed using an R script, which will create symlinks for the JAMS executables in your $HOME/bin folder.
