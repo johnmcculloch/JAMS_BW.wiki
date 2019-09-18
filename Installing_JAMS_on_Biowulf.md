@@ -23,7 +23,7 @@ It is recommended that your own R be installed on your Biowulf account via Linux
 sinteractive -c 8 --mem=16G --constraint=x2650
 
 #Install R
-brew tab brewsci/bio
+brew tap brewsci/bio
 brew update
 brew install --force-bottle fontconfig pango
 brew install gcc@8 libxml2 hdf5 xml2 
