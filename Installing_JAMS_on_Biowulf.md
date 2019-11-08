@@ -38,19 +38,9 @@ cd $HOME/bin
 git clone https://github.com/johnmcculloch/JAMS_BW.git 
 ```
 
-At this point, we are ready to install JAMS by running the JAMSinstaller_BW script. This can either be done interactively, **after loading the R module**, or by launching a swarm. The latter might be more advisable as the script will install **all** R package and Linuxbrew dependencies, and that may take longer or not quite so long based on which packages might already be on your Biowulf. 
-
-Below are recipes for both methods, so choose one only.
+At this point, we are ready to install JAMS by running the JAMSinstaller_BW script. This has to be done interactively.
 
 ```
-#Swarm-based method for installing JAMS. This method will continue to install JAMS even if you log off.
-#create a one-liner swarm
-echo "$HOME/bin/JAMS_BW/JAMSinstaller_BW --install" > installJAMS.swarm
-
-#launch the swarm with reasonable resources
-swarm -g 32 -t 8 --time 6:00:00 --partition=norm --constraint=x2650 -f installJAMS.swarm
-
-#ALTERNATIVELY, YOU CAN DO THIS:
 #Interactive method. This method requires you to stay on the session until JAMS has finished installing.
 cd $HOME/bin/JAMS_BW
 ./JAMSinstaller_BW --install
