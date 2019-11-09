@@ -15,6 +15,12 @@ git clone https://github.com/Homebrew/brew ~/.linuxbrew/Homebrew
 mkdir ~/.linuxbrew/bin
 ln -s ../Homebrew/bin/brew ~/.linuxbrew/bin
 eval $(~/.linuxbrew/bin/brew shellenv)
+
+#Include the linuxbrew bins in your $PATH
+echo 'export PATH=$HOME/.linuxbrew/bin:$PATH' >> $HOME/.bash_profile
+echo 'export PATH=$HOME/.linuxbrew/sbin:$PATH' >> $HOME/.bash_profile
+echo 'export MANPATH=$HOME/.linuxbrew/share/man:$MANPATH' >> $HOME/.bash_profile
+echo 'export INFOPATH=$HOME/.linuxbrew/share/info:$INFOPATH' >> $HOME/.bash_profile
 ```
 
 It is recommended that your own R be installed on your Biowulf account via Linuxbrew, and that that be used rather than the R module via "module load R". So, before installing JAMS, install R on your Biowulf account by doing:
