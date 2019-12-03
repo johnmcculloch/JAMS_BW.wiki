@@ -32,7 +32,7 @@ sinteractive -c 8 --mem=16G --constraint=x2650
 brew tap brewsci/bio
 brew update
 brew install --force-bottle fontconfig pango
-brew install gcc@8 libxml2 hdf5 xml2 
+brew install gcc@8 libxml2 hdf5 xml2
 brew install R
 ```
 
@@ -41,7 +41,7 @@ Once this is done and you can install stuff on Biowulf via Linuxbrew, then clone
 ```
 mkdir -p $HOME/bin
 cd $HOME/bin
-git clone https://github.com/johnmcculloch/JAMS_BW.git 
+git clone https://github.com/johnmcculloch/JAMS_BW.git
 ```
 
 At this point, we are ready to install JAMS by running the JAMSinstaller_BW script. This has to be done interactively.
@@ -54,9 +54,9 @@ cd $HOME/bin/JAMS_BW
 
 By the time the installing script has finished, it should have created symlinks to the executables:
 
-[JAMSalpha](https://github.com/johnmcculloch/JAMS_BW/wiki/JAMSalpha)
+[JAMSalpha](https://github.com/johnmcculloch/JAMS_BW/wiki/pages/JAMSalpha)
 
-[JAMSbeta](https://github.com/johnmcculloch/JAMS_BW/wiki/JAMSalpha)
+[JAMSbeta](https://github.com/johnmcculloch/JAMS_BW/wiki/pages/JAMSbeta)
 
 JAMSmakeswarm
 
