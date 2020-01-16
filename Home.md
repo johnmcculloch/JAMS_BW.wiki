@@ -19,7 +19,7 @@ These two phases are dealt with with two separate command-line executables which
 
 | JAMSalpha | JAMSbeta |
 | :---------------------------------------------: | :---------------------------------------------: |
-| [<img src="https://github.com/johnmcculloch/JAMS_BW/wiki/wikimedia/JAMSalphaDoodle.png">](https://github.com/johnmcculloch/JAMS_BW/wiki/pages/JAMSalpha) | [<img src="https://github.com/johnmcculloch/JAMS_BW/wiki/wikimedia/JAMSbetaDoodle.png">](https://github.com/johnmcculloch/JAMS_BW/wiki/pages/JAMSbeta) |
+| [<img src="https://github.com/johnmcculloch/JAMS_BW/wiki/wikimedia/JAMSalphaDoodle.png">](https://github.com/johnmcculloch/JAMS_BW/wiki/pages/JAMSalpha) | [<img src="https://github.com/johnmcculloch/JAMS_BW/wiki/wikimedia/JAMSbetaDoodle.png">](https://github.com/johnmcculloch/JAMS_BW/wiki/JAMSbeta) |
 
 
 ## Instructions on [how to install JAMS on Biowulf can be found here.](https://github.com/johnmcculloch/JAMS_BW/wiki/pages/Installing_JAMS_on_Biowulf)
