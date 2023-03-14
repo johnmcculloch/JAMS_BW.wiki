@@ -1,5 +1,8 @@
 ## How to get JAMS running on your Biowulf account
 
+Hello BAdger
+
+
 Get on an "old" node - to install everything is more stable if compiled on the oldest hardware:
 ```bash
 sinteractive --mem=32G --cpus-per-task=8 --constraint=x2650 --gres=lscratch:20
