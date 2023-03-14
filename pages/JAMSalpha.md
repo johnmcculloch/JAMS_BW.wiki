@@ -24,7 +24,7 @@ Alternatively, to use reads which are deposited in [GenBank's SRA](https://www.n
 
 Please note that in this case, specifically on Biowulf, you must redirect the NCBI SRA cache from the default $HOME directory to /scratch by symlinking as below:
 
-```
+```bash
 mkdir -p /home/$USER/ncbi/public
 mkdir -p /scratch/$USER/SRAcache
 ln -s /scratch/$USER/SRAcache /home/$USER/ncbi/public/sra
