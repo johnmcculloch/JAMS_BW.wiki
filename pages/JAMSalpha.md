@@ -65,7 +65,7 @@ One further option, you can download assemblies from which are deposited in [Gen
 JAMSalpha -a GCA_000969225.1 ...
 ```
 
-###2\. A JAMS-formatted database
+### 2\. A JAMS-formatted database
 
 The JAMS-formatted database is a directory containing all the databases available for JAMS to determine the taxonomy of assembled sequences, plus 16S sequences and some functional blast-based analyses, such as antibiotic resistance genes, in addition to built indices for the genomes of _Homo sapiens_ and _Mus musculus_. These are used for filtering out reads coming from host species when analyzing host-associated microbiomes. The JAMS-formatted database must have a specific structure detailed here, and the newest, fully functional, ready-made JAMS database can be downloaded from this link: [https://hpc.nih.gov/~mccullochja/JAMSdb202212.tar.gz](https://hpc.nih.gov/~mccullochja/JAMSdb202212.tar.gz). Check that the file in not corrupted by comparing the MD5sum to this [https://hpc.nih.gov/~mccullochja/JAMSdb202212.tar.gz.md5](https://hpc.nih.gov/~mccullochja/JAMSdb202212.tar.gz.md5). The total size of the unpacked directory structure is ~200 Gb, so make sure you have enough space to harbour it in your /data folder. If you do not have enough space, please request more from [Biowulf](https://hpc.nih.gov/storage/). Point to the JAMS-formatted database on JAMSalpha with the -d flag:
 
