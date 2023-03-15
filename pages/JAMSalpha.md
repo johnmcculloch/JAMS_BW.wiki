@@ -82,7 +82,7 @@ Here are links to previous JAMS databases.
 
 
 ### 3\. Instructions on what to do with the sample
-###### Determine the type of Analysis
+###### Determine Analysis Type
 
 The kind of sample must be set using the -A flag. Choose between metagenome, metatranscriptome, isolate or isolaternaseq. The default is metagenome.
 
@@ -90,7 +90,7 @@ The kind of sample must be set using the -A flag. Choose between metagenome, met
 JAMSalpha -A metagenome/isolate/isolaternaseq/metatranscriptome
 ```
 
-###### Set a Sample Prefix
+###### Set Sample Prefix
 Choose a prefix for the sample. All files output by JAMSalpha for this sample will bear this prefix. JAMS sample prefixes **must be unique** when comparing between samples using JAMSbeta, so choose your prefixes wisely. Prefixes can, strictly speaking, be of any length of characters, but please be reasonable. Prefixes between 10 and 35 characters in length are ideal. Prefixes cannot start with numbers and non-alphanumeric characters must be avoided. Although underscores (_) or hyphens (-) could be used within a prefix, please do not fall to the temptation because, why run the risk of some downstream problem, and because the useful scripts which come with JAMS were written with strictly alphanumeric prefixes in mind. So if you want to use these scripts to make your life simpler, then please, only alphanumeric characters in your prefixes. See the table below to aid you in sample prefix choice.
 
 
@@ -122,7 +122,7 @@ Contigs can be binned with Metabat2, which is currently being integrated into JA
 JAMSalpha -m ...
 ```
 
-###### Manually set Threads
+###### Manually Set Threads
 
 The number of threads for parallel processing can be set by -x. If omitted, it will default to the number of CPUs available on the system, and on Biowulf, to the number of CPUs allocated for the job ($SLURM_CPUS_PER_TASK). Default is to autodetect.
 
@@ -136,7 +136,7 @@ By default, on Biowulf, the predicted proteome of each sample will be functional
 JAMSalpha -n ...
 ```
 
-###### Setting an Output Directory
+###### Set an Output Directory
 If desired, set output folder. Otherwise, JAMS will automatically use the current directory:
 
 ```bash
