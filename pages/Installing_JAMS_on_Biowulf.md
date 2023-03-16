@@ -1,26 +1,32 @@
-## How to get JAMS running on your Biowulf account
+# How to get JAMS running on your Biowulf account
+JAMS_BW assumes basic knowledge of Biowulf and R, so please see the [Biowulf tutorial](https://hpc.nih.gov/docs/userguide.html) and [R]() (there are plenty of videos and tutorials, however I happen to like this one) before attempting installation and use.
 
-Hello BAdger
 
-
-Get on an "old" node - to install everything is more stable if compiled on the oldest hardware:
+Everything is more stable if compiled on the oldest hardware, so hop onto an "old" node to install:
 ```bash
 sinteractive --mem=32G --cpus-per-task=8 --constraint=x2650 --gres=lscratch:20
 ```
 
 Git or pull clone JAMS_BW
+
 ```bash
 mkdir -p $HOME/bin
 cd $HOME/bin
 git clone https://github.com/johnmcculloch/JAMS_BW.git
 ```
-Add this to your .bash_profile
+
+Create this folder in your data folder
 ```bash
 mkdir -p /data/$USER/rlibs
+```
+
+Add this to your .bash_profile
+```bash
 echo 'export R_LIBS=/data/$USER/rlibs' >> $HOME/.bash_profile
 ```
 
-Install the R package using Biowulf's R
+Install the JAMS_BW package using Biowulf's R (as this is an R package)
+
 ```bash
 module load R
 cd $HOME/bin/JAMS_BW
@@ -33,44 +39,74 @@ Install conda on Biowulf if you don't have it already:
 source $HOME/.bash_profile
 cd /data/$USER
 export TMPDIR=/lscratch/$SLURM_JOB_ID
+##Getting conda, skip this if you already have conda
 wget https://repo.continuum.io/miniconda/Miniconda3-latest-Linux-x86_64.sh
 bash Miniconda3-latest-Linux-x86_64.sh -p /data/$USER/conda -b
 rm Miniconda3-latest-Linux-x86_64.sh
+#Source your conda
 source /data/$USER/conda/etc/profile.d/conda.sh
-conda create --no-channel-priority -c conda-forge -c bioconda -n jams prokka kraken2 spades trimmomatic bowtie2 seqtk sra-tools samtools megahit bedtools bedops=2.4.39 metabat2
+
+##Create your jams conda environment
+conda create --no-channel-priority -c conda-forge -c bioconda -n jams prokka kraken2 spades trimmomatic bowtie2 seqtk bedops sra-tools samtools megahit bedtools bedops=2.4.39 metabat2
+
 ```
 
-Now add these lines to your $HOME/.bash_profile on Biowulf
+Now add these lines to your $HOME/.bash_profile on Biowulf (because who is going to type it each time)
+
 ```bash
-echo alias getjams=\'source /data/$USER/conda/etc/profile.d/conda.sh\; conda activate jams\' >> $HOME/.bash_profile
+#Source your bash profile
+$HOME/.bash_profile
+export R_LIBS=/data/$USER/rlibs
+
+#Now each time you want the jams environment type: getjams
+
+alias getjams='source /data/$USER/conda/etc/profile.d/conda.sh; conda activate jams'
 ```
+## Download JAMSdb
 
 Download a JAMS-formatted database to your /data/
 $USER folder on Biowulf.
 
-BE ADVISED THAT THIS WILL TAKE ~100 GB OF SPACE SO YOU NEED AT LEAST DOUBLE THAT TO DOWNLOAD AND THEN EXTRACT.
+Check out the [JAMSalpha](https://github.com/johnmcculloch/JAMS_BW/wiki/JAMSalpha.md) page if you'd like another database other than the most recent database.
+
+BE ADVISED THAT THIS WILL TAKE ~200 GB OF SPACE SO YOU NEED AT LEAST DOUBLE THAT TO DOWNLOAD AND THEN EXTRACT.
 
 ```bash
+##Make a directory for your database and wget it
 mkdir -p /data/$USER/JAMSdb
 cd /data/$USER/JAMSdb
-wget https://hpc.nih.gov/~mccullochja/JAMSdb202201.tar.gz
-wget https://hpc.nih.gov/~mccullochja/JAMSdb202201.tar.gz.md5
+wget https://hpc.nih.gov/~mccullochja/JAMSdb202212.tar.gz
+wget https://hpc.nih.gov/~mccullochja/JAMSdb202212.tar.gz.md5
 
 #Check download is ok
-md5sum JAMSdb202201.tar.gz
+md5sum JAMSdb202212.tar.gz
 
 #If ok, extract the folder
-tar -zxvf JAMSdb202201.tar.gz
+tar -zxvf JAMSdb202212.tar.gz
 ```
+## Test installation
 
-#Test with launching this on a swarm:
-``` bash
+So now that you've gotten everything, so far... so, let's test our installation with a swarm and exit the interactive session. Check out [JAMSalpha](https://github.com/johnmcculloch/JAMS_BW/wiki/JAMSalpha.md) for help if you can't tell what all the options are in our test swarm!
+
+```bash
+#Get off the interactive session
+exit
+#Make our test swarm
 echo 'JAMSalpha -g SRR18970152 -d /data/$USER/JAMSdb/JAMSdb202201 -p StaphTest -A isolate -n -b 100000000' > JAMStest.swarm
-
-#When launching use:
+#VERY IMPORTANT activate conda for JAMS BEFORE swarm launching
 getjams
-
-swarm -g 246 -t 56 --time=6:00:00 --module R --partition=norm,ccr --gres=lscratch:400 -f JAMStest.swarm
+##Okay now its safe to launch
+#You can set your partition as you wish, however that's up to you
+swarm -g 246 -t 56 --time 22:00:00  --module R,samtools -f  JAMStest.swarm
 ```
 
-After the swarm has run and finished, you should have gotten a jams file StaphTest.jams, a pdf with a report and a tarball for the entire folder.
+Well wasn't that fun! After the swarm has run and finished, you should have gotten a jams file StaphTest.jams, a pdf with a report and a tarball for the entire folder.
+
+As a general rule for launching your alpha swarms use the following command
+
+# When launching JAMSalpha use:
+```bash
+##always get your JAMS conda environment before launching!
+getjams
+swarm -g 246 -t 56 --time 22:00:00  --module R,samtools  --partition ccr,norm --logdir logfiles/ --maxrunning 15 -f JAMS.swarm
+```
