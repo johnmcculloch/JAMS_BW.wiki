@@ -1,3 +1,6 @@
+# JAMSjoinlanes
+
+
 Illumina sequencing platforms which have more than one lane per flow cell, or multiple flow cells, will typically spew out fastq files per lane, per read, rather than a pair of fastqs per sample. The output for a single sample might look like this:
 
 ```
@@ -15,14 +18,22 @@ However, as input, JAMSalpha takes only two files for paired-end reads, a forwar
 
 JAMSjoinlanes will make this process easier. Given a path to a downloaded BaseSpace run, it will find sequencing reads and concatenate them accordingly, generating either two files per sample (Sample_R1.fastq and Sample_R2.fastq), or a gzipped tarball containing the two aforementioned concatenated reads (Sample_reads.tar.gz).
 
-`JAMSjoinlanes -o /path/to/downloaded/BaseSpace/project -d /path/to/destination`
+This will loop though all samples found in the origin (-o) and copy concatenated reads to the destination folder (-d).
 
-This will loop though all samples found in the origin (-o) and copy concatenated reads to the destination folder (-d). The prefix used for each sample will be the first syllable before the first underscore to occur in each filename for each sample in BaseSpace. If you are not happy with these prefix names, you can supply a tab-separated file with mappings for switching prefixes, by passing to JAMSjoinlanes with the -s option:
+```bash
+JAMSjoinlanes -o /path/to/downloaded/BaseSpace/project -d /path/to/destination
+```
 
-`JAMSjoinlanes -o /path/to/downloaded/BaseSpace/project -d /path/to/destination -s substitutionmap.tsv`
+
+
+ The prefix used for each sample will be the first syllable before the first underscore to occur in each filename for each sample in BaseSpace. If you are not happy with these prefix names, you can supply a tab-separated file with mappings for switching prefixes, by passing to JAMSjoinlanes with the -s option:
+
+```bash
+JAMSjoinlanes -o /path/to/downloaded/BaseSpace/project -d /path/to/destination -s substitutionmap.tsv
+```
 
 The substitution map is a simple tsv file with one substituion per line in the format `oldname[TAB]newname`, where "oldname" is the first syllable before the first underscore to occur in each filename for each sample in BaseSpace. So using a substitutionmap.tsv with
-`Prefix    S10Day8F`
+a Prefix  of  S10Day8F
 on the original BaseSpace files:
 
 ```

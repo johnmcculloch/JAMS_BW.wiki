@@ -156,7 +156,7 @@ JAMSalpha -o /path/to/outdir -f Sample1_R1.fastq -r Sample1_R2.fastq -d /path/to
 For Illumina reads in a tarball for whole genome sequencing of a bacterial isolate with output to the current directory:
 
 ```bash
-JAMSalpha -t Isolate_reads.tar.gz -A isolate -H none -d /path/to/JAMSdb -p Isolate3VM202302 -m
+JAMSalpha -t Isolate_reads.tar.gz -A isolate -H none -d /path/to/JAMSdb -p Isolate3VM202302
 ```
 
 For a mouse-associated metatranscriptome with reads deposited in GenBank SRA
