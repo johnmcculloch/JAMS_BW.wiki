@@ -43,6 +43,7 @@ Now how did we get here? First we need to look at the `TOTAL number of bases for
 
 Now we need the `number of bases per sample for the feature we are interested in`:
 
+
 | ECNumber |Sample 1 |  Sample 2 |
 | :--------: | :----------- | :----------- |
 |EC 1.7.2.1|1892|28038|
