@@ -1,7 +1,7 @@
 | ![](https://github.com/johnmcculloch/JAMS_BW/wiki/wikimedia/JAMSlogo.png) | ![](https://github.com/johnmcculloch/JAMS_BW/wiki/wikimedia/JAMSwords.png) |
 | ---- | ---- |
 
-## The version in this repository is for use on [NIH HPC](https://hpc.nih.gov) systems only. A version for generic Linux systems is coming out **VERY** soon but the meantime, feel free to check out the [JAMS preprint](https://doi.org/10.1101/2023.03.03.531026).
+## The version in this repository is for use on [NIH HPC](https://hpc.nih.gov) systems only. A version for generic Linux systems is coming out **VERY SOON** but the meantime, feel free to check out the [JAMS preprint](https://www.biorxiv.org/content/10.1101/2023.03.03.531026v1).
 
 JAMS is a package in R for processing "microbiology" sequencing data. This means you can use it, for instance, for the following applications:
 
