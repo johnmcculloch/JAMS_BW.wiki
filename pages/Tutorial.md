@@ -1,17 +1,17 @@
 # Tutorials #
 ## Isolates from NCBI
 
-On your local computer, which has JAMS [installed](https://github.com/johnmcculloch/JAMS_BW/wiki/Installing_JAMS_on_Biowulf) and up-to-date, launch an R session and load JAMS. Then we will be using the make_metadata_from_taxtable function to retrieve all of the information from NCBI of the taxa we want (which in this case is everything within the family Muribaculaceae).
+On your **local** computer, which has JAMS [installed](https://github.com/johnmcculloch/JAMS_BW/wiki/Installing_JAMS_on_Biowulf) and up-to-date, launch an R session and load JAMS. We will be using the make_metadata_from_taxtable function to retrieve all of the information from NCBI of the taxa we want (which in this case is everything within the family Muribaculaceae).
 
 ```R
 library(JAMS)
 make_metadata_from_taxtable(taxlvlinterest = "Family", taxainterest = "f__Muribaculaceae", nobs = TRUE, assembly_upto = NULL, metadatafn = "Muribaculaceae_GenBank.xlsx")
 ```
 Exit R and you should now have an Excel file that looks like the following:
-| ![](https://github.com/johnmcculloch/JAMS_BW/wiki/wikimedia/Isolate_Excel.png)|
+ ![](https://github.com/johnmcculloch/JAMS_BW/wiki/wikimedia/Isolate_Excel.png)
 
 Log onto your **HPC** and copy the assembly
-column into a list. This list will give JAMS the needed NCBI GCA accession assemnbly numbers to download:
+column into a list. This list will give JAMS the NCBI GCA accession assembly numbers we want it to download:
 
 ```bash
 ##Make a new folder where you typically perform analysis. For me on Biowulf that is my data folder.
@@ -48,12 +48,13 @@ GCA_005304985.1
 GCA_008728965.1
 GCA_009696565.1
 GCA_009676955.1
+
 ##Check the number of lines with the command below.
 wc -l GCA.list
 ##Expected number of lines below
 27
 ```
-Now we are ready to create our JAMSalpha swarm. Depending on the size of the database you have, our is 179Gb, it is recommended to not run JAMSalpha interactively, but rather launch a swarm:
+Now we are ready to create our JAMSalpha swarm. Depending on the size of the database you have (mine is 179Gb) it is recommended to **not** run JAMSalpha interactively, but rather launch a swarm:
 
 ```bash
 ##Get on an interactive session
@@ -229,9 +230,9 @@ head(pheno)
 ```
 The command above should give us the following output:
 
-| ![](https://github.com/johnmcculloch/JAMS_BW/wiki/wikimedia/pheno_example.png)|
+![](https://github.com/johnmcculloch/JAMS_BW/wiki/wikimedia/pheno_example.png)
 
-Our pheno contains the metadata information related to our samples, and we can utilize the object to explore the metadata variables availabe, subset when only certain variable are wanted, etc.
+Our pheno contains the metadata information related to our samples, and we can utilize the object to explore the metadata variables available, subset when only certain variable are wanted, etc.
 
 ```R
 
