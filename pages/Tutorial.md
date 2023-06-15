@@ -72,7 +72,7 @@ module load R
 ##Make JAMS swarm file
 JAMSmakeswarm -a GCA.list -A isolate -H none -d /path/to/JAMSdb -s MuribaculaceaeJAMS.swarm
 
-##Check to make sure everything is in order with your swarm. Output should look like something printed below
+##Check to make sure everything is in order with your swarm. Output should look like what is printed below:
 head -n 2  MuribaculaceaeJAMS.swarm
 
 JAMSalpha -a GCA_001688845.2 -d /path/to/JAMSdb -A isolate -o /data/$USER/Muribaculaceae_JAMS -H none -p GCA001688845
@@ -83,7 +83,7 @@ swarm -g 246 -t 56 --time 22:00:00  --module R,samtools --logdir logfiles/ -f Mu
 ```
 
 
-Take note, **DO NOT** launch more than 40 **isolate** JAMSalpha at one time. We have 27 so our swarm is fine as above.
+Take note, **DO NOT** launch more than 40 JAMSalpha for **isolates** at one time. We have 27 so our swarm is fine as above.
 
 Now, have a tea and check back in 2 hours. After your job finishes, you should have the following for each sample:
 
@@ -150,6 +150,7 @@ GCA001688845_JAMS
 ```
 
 Our JAMSalpha run has been successful. Time to launch JAMSbeta. First, we need to copy the metadata file we generated earlier from our local computer to our HPC:
+
 ```bash
 rsync -azvh Muribaculaceae_GenBank.xlsx /your/supercomputer/address:/data/$USER/Muribaculaceae_JAMS
 ```
@@ -186,10 +187,11 @@ After your JAMSbeta session has finished, you should have a .RData session. We c
 
 ```bash
 rsync -azvh /your/supercomputer/address:/data/$USER/Muribaculaceae_JAMS/.RData $HOME/Muribaculaceae_JAMS/
+
 cd $HOME/Muribaculaceae_JAMS/
+
 ##Open an R session (or R studio at your own risk)
 R
-
 ```
 
 
@@ -197,14 +199,14 @@ R
 ```R
 library(JAMS)
 
-##Lets explore the analysis we have completed within our JAMS-style SummariedExperiment Object. expvec is a list comprised of our SummarizedExperiment objects for each analysis.
-
+##Let's explore which analysis we have completed within our list of JAMS-styled SummarizedExperiment objects for each analysis.
 names(expvec)
-##Which is expected given our input for -n in our JAMSbeta command
+
+##Which is expected given our input for -n in our JAMSbeta command above
 [1] "LKT"       "ECNumber"  "Product"   "Pfam"      "PRINTS"    "Interpro"
 [7] "GO"        "resfinder"
 
-##Let's take a closer look at our Product expvec
+##Let's take a closer look at our Product SummarizedExperiment
 expvec$Product
 
 class: SummarizedExperiment
@@ -219,7 +221,7 @@ colnames(27): GCA001688845 GCA002201515 ... GCA009696565 GCA009676955
 colData names(18): Sample assembly_accession ... Isolate_Genus
   Isolate_LKT
 
-##To export the information contained in our Product expvec to excel we can do so with the following command
+##Export the informatin above into Excel with the following:
 export_expvec_to_XL(expvec=expvec, usefulexp= "Product", filename="Muribaculaceae_Product.xlsx")
 
 
@@ -234,15 +236,27 @@ The command above should give us the following output:
 
 Our pheno contains the metadata information related to our samples, and we can utilize the object to explore the metadata variables available, subset when only certain variable are wanted, etc.
 
+Let's move onto plotting with the JAMSplotting functions.
+
+First, we can explore our data with an ordination plot. The algorith we will be using is tUMAP, 
+
 ```R
 
 
-###Lets make an ordination plot with our Product analysis using all of our samples
-##First open a pdf
+### Lets make an ordination plot with our Product analysis using all of our samples
+##  First open a pdf
+
 pdf("Muribaculaceae_Species_Analysis.pdf", paper = "a4r")
 
-##Then use the JAMS plot ordination function  
+##  Then use the JAMS plot ordination function (See documenation for more help if needed)
+
+
 plot_Ordination(ExpObj = expvec$Product, applyfilters = NULL, assay_for_matrix = "BaseCounts", algorithm = "tUMAP", distmethod = "bray", compareby = "NCBI_LKT", colourby = "Isolate_Genus", shapeby = "NCBI_LKT", use_letters_as_shapes = TRUE, textby = "infraspecific_name", ellipseby = NULL, dotsize = 2, permanova = TRUE, plotcentroids = FALSE, highlight_centroids = TRUE, show_centroid_distances = FALSE, grid = FALSE, forceaspectratio = 1)
+
+dev.off()
+
+
+
 
 plot_relabund_heatmap(ExpObj = expvec$Product, hmtype = "exploratory",
     samplesToKeep = NULL, featuresToKeep = NULL,
