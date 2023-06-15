@@ -1,7 +1,7 @@
 # Tutorials #
 ## Isolates from NCBI
 
-On your local computer, which has JAMS [installed](https://github.com/johnmcculloch/JAMS_BW/wiki/Installing_JAMS_on_Biowulf.md) and up-to-date, launch an R session and load JAMS. Then we will be using the make_metadata_from_taxtable function to retrieve all of the information from NCBI of the taxa we want (which in this case is everything within the family Muribaculaceae).
+On your local computer, which has JAMS [installed](https://github.com/johnmcculloch/JAMS_BW/wiki/Installing_JAMS_on_Biowulf) and up-to-date, launch an R session and load JAMS. Then we will be using the make_metadata_from_taxtable function to retrieve all of the information from NCBI of the taxa we want (which in this case is everything within the family Muribaculaceae).
 
 ```R
 library(JAMS)
@@ -232,3 +232,53 @@ The command above should give us the following output:
 | ![](https://github.com/johnmcculloch/JAMS_BW/wiki/wikimedia/pheno_example.png)|
 
 Our pheno contains the metadata information related to our samples, and we can utilize the object to explore the metadata variables availabe, subset when only certain variable are wanted, etc.
+
+```R
+
+
+###Lets make an ordination plot with our Product analysis using all of our samples
+##First open a pdf
+pdf("Muribaculaceae_Species_Analysis.pdf", paper = "a4r")
+
+##Then use the JAMS plot ordination function  
+plot_Ordination(ExpObj = expvec$Product, applyfilters = NULL, assay_for_matrix = "BaseCounts", algorithm = "tUMAP", distmethod = "bray", compareby = "NCBI_LKT", colourby = "Isolate_Genus", shapeby = "NCBI_LKT", use_letters_as_shapes = TRUE, textby = "infraspecific_name", ellipseby = NULL, dotsize = 2, permanova = TRUE, plotcentroids = FALSE, highlight_centroids = TRUE, show_centroid_distances = FALSE, grid = FALSE, forceaspectratio = 1)
+
+plot_relabund_heatmap(ExpObj = expvec$Product, hmtype = "exploratory",
+    samplesToKeep = NULL, featuresToKeep = NULL,
+    assay_for_matrix = "GeneCounts",
+    applyfilters = NULL, featcutoff = NULL, GenomeCompletenessCutoff = NULL, PPM_normalize_to_bases_sequenced = TRUE, scaled = FALSE,
+    subsetby = NULL, compareby = NULL, showonlypbelow = NULL, ntop = 80,
+    colcategories = c("Isolate_Genus", "NCBI_LKT"),
+    splitcolsby = NULL, ordercolsby = NULL, textby = "infraspecific_name",
+    cluster_samples_per_heatmap = FALSE, cluster_features_per_heatmap = FALSE,
+    label_samples = TRUE, cluster_rows = TRUE, max_rows_in_heatmap = 80, maxnumheatmaps = NULL, no_underscores = TRUE,
+    showGram = FALSE, show_GenomeCompleteness = TRUE,
+    addtit = "Showing only top 80 gene differences")
+
+
+pdf("PA_Muribaculaceae_Species_Analysis.pdf", paper = "a4r")
+
+
+subset(pheno, Isolate_Genus %in% c("g__Muribaculum","g__Paramuribaculum"))$Sample -> intestinalesamps
+subset(pheno, Isolate_LKT %in% c("LKT__s__Muribaculum_intestinale","LKT__s__Paramuribaculum_intestinale"))$Sample -> intestinalesamps
+
+
+        plot_relabund_heatmap(ExpObj = expvec$GO, hmtype = "exploratory",
+            samplesToKeep = intestinalesamps, featuresToKeep = NULL, hmasPA = TRUE,
+            assay_for_matrix = "GeneCounts",
+            applyfilters = NULL, featcutoff = NULL, GenomeCompletenessCutoff = NULL, PPM_normalize_to_bases_sequenced = TRUE, scaled = FALSE,
+            subsetby = NULL, compareby = NULL, showonlypbelow = NULL, ntop = 800,
+            colcategories = c("Taxa"),
+            splitcolsby = NULL, ordercolsby = NULL, textby = NULL,
+            cluster_samples_per_heatmap = FALSE, cluster_features_per_heatmap = FALSE,
+            label_samples = TRUE, cluster_rows = FALSE, max_rows_in_heatmap = 80, maxnumheatmaps = NULL, no_underscores = TRUE,
+            showGram = FALSE, show_GenomeCompleteness = TRUE,
+            addtit = "Showing only top 80 gene differences")
+
+
+
+        plot_relabund_heatmap (ExpObj = NULL, glomby = NULL, hmtype = NULL, samplesToKeep = NULL, featuresToKeep = NULL, subsetby = NULL, compareby = NULL, invertbinaryorder = FALSE, hmasPA = FALSE, threshPA = 0, ntop = NULL, splitcolsby = NULL, cluster_column_slices = TRUE, column_split_group_order = NULL, ordercolsby = NULL, cluster_samples_per_heatmap = TRUE, cluster_features_per_heatmap = FALSE, colcategories = NULL, textby = NULL, label_samples = TRUE, cluster_rows = TRUE, max_rows_in_heatmap = 50, applyfilters = "light", featcutoff = NULL, GenomeCompletenessCutoff = NULL, discard_SDoverMean_below = NULL, maxl2fc = NULL, minl2fc = NULL, fun_for_l2fc = "geom_mean", adj_pval_for_threshold = FALSE, showonlypbelow = NULL, showpval = TRUE, showroundedpval = TRUE, showl2fc = TRUE, showGram = FALSE, show_GenomeCompleteness = TRUE, addtit = NULL, assay_for_matrix = "BaseCounts", normalization = "relabund", asPPM = TRUE, PPM_normalize_to_bases_sequenced = FALSE, scaled = FALSE, cdict = NULL, maxnumheatmaps = NULL, numthreads = 1, statsonlog = FALSE, ignoreunclassified = TRUE, returnstats = FALSE, class_to_ignore = "N_A", no_underscores = FALSE)
+
+
+dev.off()
+```
