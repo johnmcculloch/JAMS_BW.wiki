@@ -73,11 +73,13 @@ The JAMS-formatted database is a directory containing all the databases availabl
 
 Here are links to previous JAMS databases.
 
-| JAMSdb Version | Link to db |  MD5sum |
-| :--------: | :----------- | :----------- |
-|JAMSdb202201| https://hpc.nih.gov/~mccullochja/JAMSdb202201.tar.gz | https://hpc.nih.gov/~mccullochja/JAMSdb202201.tar.gz.md5
-|JAMSdbJan2021Full_96Gbk2db|https://hpc.nih.gov/~mccullochja/JAMSdbJan2021Full_96Gbk2db.tar.gz | https://hpc.nih.gov/~mccullochja/JAMSdbJan2021Full_96Gbk2db.tar.gz.md5
-|JAMSdbApr2020_96Gbk2db| https://hpc.nih.gov/~mccullochja/JAMSdbApr2020_96Gbk2db.tar.gz | https://hpc.nih.gov/~mccullochja/JAMSdbApr2020_96Gbk2db.tar.gz.md5
+| JAMSdb Version | Link to db |  MD5sum | Build date | Kraken2 database size (Gb) |
+| :--------: | :----------- | :----------- | :----------- | :----------- |
+|JAMSdb202201| https://hpc.nih.gov/~mccullochja/JAMSdb202201.tar.gz | https://hpc.nih.gov/~mccullochja/JAMSdb202201.tar.gz.md5 | December 2022 | 192 Gb
+|JAMSdb202201_48G | https://hpc.nih.gov/~mccullochja/JAMSdb202212_48G.tar.gz | https://hpc.nih.gov/~mccullochja/JAMSdb202212.tar.gz.md5 | December 2022 | 48 Gb
+|JAMSdb202201 | https://hpc.nih.gov/~mccullochja/JAMSdb202201.tar.gz | https://hpc.nih.gov/~mccullochja/JAMSdb202201.tar.gz.md5 | January 2022 | 96 Gb
+|JAMSdbJan2021Full_96Gbk2db|https://hpc.nih.gov/~mccullochja/JAMSdbJan2021Full_96Gbk2db.tar.gz | https://hpc.nih.gov/~mccullochja/JAMSdbJan2021Full_96Gbk2db.tar.gz.md5 | January 2021 | 96 Gb
+|JAMSdbApr2020_96Gbk2db| https://hpc.nih.gov/~mccullochja/JAMSdbApr2020_96Gbk2db.tar.gz | https://hpc.nih.gov/~mccullochja/JAMSdbApr2020_96Gbk2db.tar.gz.md5 | April 2020 | 96 Gb
 
 
 
