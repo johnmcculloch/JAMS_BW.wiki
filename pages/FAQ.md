@@ -2,7 +2,7 @@
 
 ### Is JAMS up-to-date?
 
-Yes, updates to the JAMS package typically occur at least once a week, if not more. Be sure to **always** `git pull` and run `devtools::install()` in R to keep up-to-date with the newest JAMS version *before* you start an analysis. Occasionally, a new bash dependency might be added, which will require you to run the [JAMSinstaller](https://github.com/johnmcculloch/JAMS_BW/wiki/Installing_JAMS_on_Biowulf) for help `./JAMSinstaller_BW --install`.
+Yes, updates to the JAMS package typically occur at least once a week, if not more. Be sure to **always** `git pull` and run `devtools::install()` in R to keep up-to-date with the newest JAMS version *before* you start an analysis. Occasionally, a new bash dependency might be added, which will require you to run the [JAMSinstaller](https://github.com/johnmcculloch/JAMS_BW/wiki/Installing_JAMS_on_Biowulf) for help `./JAMSinstaller_BW --install`. Make sure you keep your package installer, software, and computer up-to-date to ensure a seemless JAMS installation and up-keep.
 
 Now let's discuss the database...
 
@@ -10,7 +10,6 @@ We will curate a new database with all genomes of Bacteria, Archaea, Fungi, Viru
 
 ### Will there be a windows version?
 No. If you insist on using windows you will need to use virtual box, but really folks, reconsider your operating system choices...
-
 
 
 ### What is PPM and why we use it?

@@ -261,3 +261,41 @@ dev.off()
 The [Ordination plot](https://github.com/johnmcculloch/JAMS_BW/wiki/wikimedia/Muribaculaceae_Species_Ordination_Plot.pdf) should be identical to the one below. You can see our tUMAP of our Product analysis is coloured by the Isolate Genus and the assigned NCBI Last Known Taxa is given as letters within the plot. The permanova shows the separation when comparing between all of our assigned NCBI Last Known Taxa is significant (p < 1e-04).
 
  ![](https://github.com/johnmcculloch/JAMS_BW/wiki/wikimedia/JAMS_ordination_Isolate_tut.png)
+
+ Let's now plot an exploratory Presence/Absence Heatmap
+
+
+ ```R
+
+ pdf("PA_Muribaculaceae_Species_Analysis.pdf", paper = "a4r")
+
+
+ subset(pheno, Isolate_Genus %in% c("g__Muribaculum","g__Paramuribaculum"))$Sample -> intestinalesamps
+
+ plot_relabund_heatmap(ExpObj = expvec$GO, hmtype = "exploratory",
+ samplesToKeep = intestinalesamps, featuresToKeep = NULL, hmasPA = TRUE,
+ assay_for_matrix = "GeneCounts",
+ applyfilters = NULL, featcutoff = NULL, GenomeCompletenessCutoff = NULL, PPM_normalize_to_bases_sequenced = TRUE, scaled = FALSE,
+ subsetby = NULL, compareby = NULL, showonlypbelow = NULL, ntop = 800,
+ colcategories = c("Taxa"), splitcolsby = NULL, ordercolsby = NULL, textby = NULL, cluster_samples_per_heatmap = FALSE,
+ cluster_features_per_heatmap = FALSE, label_samples = TRUE, cluster_rows = FALSE, max_rows_in_heatmap = 80, maxnumheatmaps = NULL,
+ no_underscores = TRUE, showGram = FALSE, show_GenomeCompleteness = TRUE,
+ addtit = "Showing GO differences")
+
+ dev.off()
+ ```
+ We can now move onto plotting an exploratory heatmap within the Product analysis.
+ Note we have changed the cluster_samples_per_heatmap and cluster_features_per_heatmap to FALSE, meaning that both our samples and features (Product in our case) will cluster naively. We also restrict the number of features plotted to 80 with ntop.
+
+
+ plot_relabund_heatmap(ExpObj = expvec$Product, hmtype = "exploratory",
+     samplesToKeep = NULL, featuresToKeep = NULL,
+     assay_for_matrix = "GeneCounts",
+     applyfilters = NULL, featcutoff = NULL, GenomeCompletenessCutoff = NULL, PPM_normalize_to_bases_sequenced = TRUE, scaled = FALSE,
+     subsetby = NULL, compareby = NULL, showonlypbelow = NULL, ntop = 80,
+     colcategories = c("Isolate_Genus", "NCBI_LKT"),
+     splitcolsby = NULL, ordercolsby = NULL, textby = "infraspecific_name",
+     cluster_samples_per_heatmap = FALSE, cluster_features_per_heatmap = FALSE,
+     label_samples = TRUE, cluster_rows = TRUE, max_rows_in_heatmap = 80, maxnumheatmaps = NULL, no_underscores = TRUE,
+     showGram = FALSE, show_GenomeCompleteness = TRUE,
+     addtit = "Showing only top 80 gene differences")

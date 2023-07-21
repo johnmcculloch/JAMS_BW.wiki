@@ -1,10 +1,10 @@
 # How to get JAMS running on your Biowulf account
-JAMS_BW assumes basic knowledge of Biowulf and R, so please see the [Biowulf tutorial](https://hpc.nih.gov/docs/userguide.html) and [R]() (there are plenty of videos and tutorials, however I happen to like this one) before attempting installation and use.
+JAMS_BW assumes basic knowledge of Unix, Biowulf and R, so please see the [Biowulf tutorial](https://hpc.nih.gov/docs/userguide.html) and an [R tutorial](https://cran.r-project.org/doc/contrib/Paradis-rdebuts_en.pdf) for help before attempting installation and use.
 
 
-Everything is more stable if compiled on the oldest hardware, so hop onto an "old" node to install:
+Hop on to an interactive node for installation:
 ```bash
-sinteractive --mem=32G --cpus-per-task=8 --constraint=x2650 --gres=lscratch:20
+sinteractive --mem=32G --cpus-per-task=8 --gres=lscratch:20
 ```
 
 Git or pull clone JAMS_BW
@@ -95,6 +95,7 @@ exit
 echo 'JAMSalpha -g SRR18970152 -d /data/$USER/JAMSdb/JAMSdb202201 -p StaphTest -A isolate -n -b 100000000' > JAMStest.swarm
 #VERY IMPORTANT activate conda for JAMS BEFORE swarm launching
 getjams
+module load R
 ##Okay now its safe to launch
 #You can set your partition as you wish, however that's up to you
 swarm -g 246 -t 56 --time 22:00:00  --module R,samtools -f  JAMStest.swarm
@@ -108,5 +109,6 @@ As a general rule for launching your alpha swarms use the following command
 ```bash
 ##always get your JAMS conda environment before launching!
 getjams
+module load R
 swarm -g 246 -t 56 --time 22:00:00  --module R,samtools  --partition ccr,norm --logdir logfiles/ --maxrunning 15 -f JAMS.swarm
 ```
