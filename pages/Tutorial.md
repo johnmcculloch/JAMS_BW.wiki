@@ -39,6 +39,6 @@ pheno <- as.data.frame(colData(expvec_MR50$LKT))
 Have a look at the structure of the metadata. The column names of the dataframe represent which samples belong to which intervention group and which timepoint, as illustrated below:
 | MR50 sample dataset structure
 | ------------------------------------------------------------------------------
-| ![](https://github.com/johnmcculloch/JAMS_BW/wiki/wikimedia/MR50design.png)
+| ![](https://github.com/johnmcculloch/JAMS_BW/wiki/wikimedia/MR50_design.png)
 
 ### Let's start plotting
