@@ -92,8 +92,11 @@ dev.off()
 
 
 
-
 #### Heatmaps
+Whilst ordination plots give an idea of the overall feature profile similarity between samples, they say nothing about which features are significantly different across sample groups. For investigating this, we can use the plot_relabund_heatmap function.
+
+For a "comparative" heatmap, p-values will be calculated between groups found in the metadata column name passed to the "compareby" argument. Note that in the example below, we are using a loop with comparison first by Treatment group then by Vancomycin_used groups. Also, the next nested loop will set whether the feature relative abundances should be scaled or not for plotting on the heatmap. Finally we are doing all this for every analysis space present in the SummarizedExperiment object list (expvec).
+
 ```R
 pdf("Example_Heatmaps.pdf", paper = "a4r")
 for (anal in names(expvec_MR50)){
@@ -118,6 +121,10 @@ dev.off()
 [Example_Heatmaps.pdf](../wiki/pdfs/Example_Heatmaps.pdf)
 
 
+From the example above, you may have noticed that for the "Product" analysis space (primary functional annotation of individual genes in the metagenome), there are way too many features that cross the threshold of significance. This is expected, as gene relative abundance is a reflection of the relative abundance of the bacterial species which bear these genes.
+
+Perhaps a more informative test would be to look at gene presence/absence across samples. For this, we set assay_for_matrix = "GeneCounts", and hmtype = "PA", so we can get a heatmap of number of genes present/absent with a p-value calculated using Fisher's exact test yieling also an odds ratio:
+
 ```R
 #Because we only want to compare two groups, get a vector with the relevant sample names. This vector object can then be passed to samplesToKeep in any JAMS plotting function.
 
@@ -138,4 +145,14 @@ pdf("Example_Gene_Presence_Absence_Heatmap.pdf", paper = "a4r")
     addtit = NULL)
 dev.off()
 ```
-[Example_Gene_Presence_Absence_Heatmap](../wiki/pdfs/Example_Gene_Presence_Absence_Heatmap.pdf)
+[Example_Gene_Presence_Absence_Heatmap.pdf](../wiki/pdfs/Example_Gene_Presence_Absence_Heatmap.pdf)
+
+
+Notice that in the example above, on Day 56, the feature "2-methylcitrate dehydratase" is conspicuously absent in the vancomycin used group. We can find out which LKTs are responsible for the presence of this gene in samples. We can use the plot_relabund_features function to plot a boxplot of this exact feature (2-methylcitrate dehydratase) across sample groups and then stratify these into the contributing taxa for only this specific functional feature.
+
+```R
+pdf("Example_Functional_Boxplot.pdf", paper = "a4r")
+    plot_relabund_features(ExpObj = expvec_MR50[["Product"]], glomby = NULL, samplesToKeep = subset(pheno, Timepoint_days == "56")[]$Sample, featuresToKeep = "2-methylcitrate dehydratase", subsetby = NULL, compareby = "Treatment", compareby_order = c("none", "vancomycin", "vancomycin+neomycin"), fillby = NULL, shapeby = NULL, facetby = NULL, wrap_facet = FALSE, overlay_boxplot = FALSE, applyfilters = NULL, adjustpval = FALSE, PPM_normalize_to_bases_sequenced = TRUE, stratify_by_taxlevel = "LKT", log2tran_main_plot = FALSE, log2tran_strat_plot = TRUE, class_to_ignore = "N_A", maxnumtaxa = 25, horizontal = TRUE, plot_points_on_taxonomy = TRUE)
+dev.off()
+```
+[Example_Functional_Boxplot.pdf](../wiki/pdfs/Example_Functional_Boxplot.pdf)
