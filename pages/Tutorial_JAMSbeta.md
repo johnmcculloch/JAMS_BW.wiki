@@ -26,12 +26,14 @@ library(JAMS)
 ```
 and the package JAMS will load onto your R session.
 
-Now, let's load the example data and extract the metadata:
+Now, let's load the example data:
 ```R
 data(expvec_MR50)
-class(expvec_MR50)
+# The "expvec_MR50" object is a named list with each element containing a JAMS analysis space.
+# Check which analysis spaces are available, for example LKT (taxonomy), Product (gene annotation), ECNumber (Enzymes), GO (Gene Ontology), etc.
 names(expvec_MR50)
 
+#It is useful to extract the sample metadata into a standalone object for inspection.
 #We'll call the metadata contained in the SummarizedExperiment objects "pheno".
 pheno <- as.data.frame(colData(expvec_MR50$LKT))
 ```
@@ -41,4 +43,21 @@ Have a look at the structure of the metadata. The column names of the dataframe 
 | ------------------------------------------------------------------------------
 | ![](https://github.com/johnmcculloch/JAMS_BW/wiki/wikimedia/MR50_design.png)
 
-### Let's start plotting
+### Let's start plotting!
+Tip: The most practical way of obtaining publication-quality plots using the JAMS package is to dump plots to a pdf file with landscape orientation like so:
+```R
+pdf("My_plot_name.pdf", paper = "a4r")
+#[Call one or more JAMS plotting function here]
+dev.off()
+```
+
+#### Ordination plots
+Let's start off by plotting all samples on a main ordination plot and see where they fall
+```R
+pdf("Main_Ordination_plot.pdf", paper = "a4r")
+
+plot_Ordination(ExpObj = expvec_MR50[["LKT"]], subsetby = NULL, applyfilters = "moderate", algorithm = "tUMAP", distmethod = "bray", compareby = "Treatment", connectby = NULL, connection_orderby = NULL, colourby = "Treatment", shapeby = "Timepoint", use_letters_as_shapes = FALSE, textby = "Timepoint_days", ellipseby = NULL, dotsize = 2.5, permanova = TRUE, plotcentroids = FALSE, grid = FALSE, forceaspectratio = 1)
+
+dev.off()
+```
+[Main_Ordination_plot.pdf](../pdfs/Main_Ordination_plot.pdf)
