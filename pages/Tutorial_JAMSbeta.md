@@ -60,4 +60,4 @@ plot_Ordination(ExpObj = expvec_MR50[["LKT"]], subsetby = NULL, applyfilters = "
 
 dev.off()
 ```
-[Main_Ordination_plot.pdf](../pdfs/Main_Ordination_plot.pdf)
+[Main_Ordination_plot.pdf](../wiki/pdfs/Main_Ordination_plot.pdf)
