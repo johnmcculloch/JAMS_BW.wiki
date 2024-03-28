@@ -51,6 +51,8 @@ pdf("My_plot_name.pdf", paper = "a4r")
 dev.off()
 ```
 
+
+
 #### Ordination plots
 Let's start off by plotting all samples on a main ordination plot and see where they fall
 ```R
@@ -74,6 +76,8 @@ dev.off()
 ```
 [Example_Ordination_plots.pdf](../wiki/pdfs/Example_Ordination_plots.pdf)
 
+
+
 #### Alpha diversity plots
 The alpha diversity measures of samples can be easily obtained by using the plot_alpha_diversity function. Putting it in a loop will generate a plethora of useful information regarding alpha diversity.
 
@@ -85,3 +89,53 @@ for (anal in names(expvec_MR50)){
 dev.off()
 ```
 [Example_Alpha_diversity_plots.pdf](../wiki/pdfs/Example_Alpha_diversity_plots.pdf)
+
+
+
+
+#### Heatmaps
+```R
+pdf("Example_Heatmaps.pdf", paper = "a4r")
+for (anal in names(expvec_MR50)){
+    for (cmp in c("Treatment", "Vancomycin_used")){
+        for (sca in c(FALSE, TRUE)){
+            plot_relabund_heatmap(ExpObj = expvec_MR50[[anal]], glomby = NULL, hmtype = "comparative",
+            samplesToKeep = NULL, featuresToKeep = NULL,
+            applyfilters = "moderate", featcutoff = NULL, GenomeCompletenessCutoff = NULL, PPM_normalize_to_bases_sequenced = TRUE,
+            scaled = sca,
+            subsetby = "Timepoint", compareby = cmp, invertbinaryorder = TRUE, showonlypbelow = 0.05, adj_pval_for_threshold = TRUE, ntop = NULL,
+            colcategories = c("Treatment", "Vancomycin_used", "Neomycin_used"),
+            splitcolsby = cmp, ordercolsby = NULL, textby = "Mouse_number",
+            cluster_samples_per_heatmap = TRUE, cluster_features_per_heatmap = TRUE,
+            label_samples = TRUE, cluster_rows = TRUE, max_rows_in_heatmap = 60, maxnumheatmaps = 1, no_underscores = TRUE,
+            showGram = TRUE, show_GenomeCompleteness = TRUE,
+            addtit = paste("Analysis space:", anal))
+        }
+    }
+}
+dev.off()
+```
+[Example_Heatmaps.pdf](../wiki/pdfs/Example_Heatmaps.pdf)
+
+
+```R
+#Because we only want to compare two groups, get a vector with the relevant sample names. This vector object can then be passed to samplesToKeep in any JAMS plotting function.
+
+Samples_None_Vanco <- subset(pheno, Treatment %in% c("none", "vancomycin"))[]$Sample
+
+pdf("Example_Gene_Presence_Absence_Heatmap.pdf", paper = "a4r")
+    plot_relabund_heatmap(ExpObj = expvec_MR50[["Product"]], glomby = NULL,
+    assay_for_matrix = "GeneCounts", hmtype = "PA",
+    samplesToKeep = Samples_None_Vanco, featuresToKeep = NULL,
+    applyfilters = NULL, featcutoff = NULL, GenomeCompletenessCutoff = NULL, PPM_normalize_to_bases_sequenced = TRUE,
+    scaled = FALSE,
+    subsetby = "Timepoint", compareby = cmp, invertbinaryorder = FALSE, showonlypbelow = 0.05, adj_pval_for_threshold = FALSE, ntop = NULL,
+    colcategories = c("Treatment", "Vancomycin_used", "Neomycin_used"),
+    splitcolsby = "Vancomycin_used", column_split_group_order = c("Not_Used", "Used"), ordercolsby = NULL, textby = "Mouse_number",
+    cluster_samples_per_heatmap = TRUE, cluster_features_per_heatmap = TRUE,
+    label_samples = TRUE, cluster_rows = TRUE, max_rows_in_heatmap = 60, maxnumheatmaps = 1, no_underscores = TRUE,
+    showGram = FALSE, show_GenomeCompleteness = TRUE,
+    addtit = NULL)
+dev.off()
+```
+[Example_Gene_Presence_Absence_Heatmap](../wiki/pdfs/Example_Gene_Presence_Absence_Heatmap.pdf)
