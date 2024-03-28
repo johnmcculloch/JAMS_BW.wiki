@@ -21,12 +21,10 @@ This a table mapping sample names to their characteristics. **Sample names must 
 
 Running JAMSbeta on your .jams files paired with metadata will create an R session workspace image containing a panoply of R objects which can be used <i> ad hoc </i> for making tailored plots and analyses by the user.
 
-Additionally, a series of standard plots in the form of relative abundance heatmaps and ordination plots can be automatically generated to guide the user in creating customized publication-quality plots.
-
-The simple one-liner will create an .RData file in the output folder and yield PDF files containing several kinds of plots.
+The simple one-liner will create an .RData file in the output folder from which PDF files containing several kinds of plots can be generated. See the [JAMSbeta tutorial](./Tutorial_JAMSbeta)
 
 ```bash
-JAMSbeta -p NameOfProject -x metadata.xlsx -y /path/to/jamsfiles -o /path/to/output/directory -k -f -d
+echo "JAMSbeta -p NameOfProject -x metadata.xlsx -y /path/to/jamsfiles -o /path/to/output/directory -u" > JAMSbeta.swarm
 
 ##Launch the swarm
 swarm -g 1000 -t 72 --partition=largemem --module R --time=6:00:00 -f JAMSbeta.swarm
