@@ -58,7 +58,11 @@ Let's start off by plotting all samples on a main ordination plot and see where 
 ```R
 pdf("Main_Ordination_plot.pdf", paper = "a4r")
 
-plot_Ordination(ExpObj = expvec_MR50[["LKT"]], subsetby = NULL, applyfilters = "moderate", algorithm = "tUMAP", distmethod = "bray", compareby = "Treatment", connectby = NULL, connection_orderby = NULL, colourby = "Treatment", shapeby = "Timepoint", use_letters_as_shapes = FALSE, textby = "Timepoint_days", ellipseby = NULL, dotsize = 2.5, permanova = TRUE, plotcentroids = FALSE, grid = FALSE, forceaspectratio = 1)
+plot_Ordination(ExpObj = expvec_MR50[["LKT"]], subsetby = NULL, applyfilters = "moderate",
+algorithm = "tUMAP", distmethod = "bray", compareby = "Treatment", connectby = NULL, connection_orderby = NULL,
+colourby = "Treatment", shapeby = "Timepoint", use_letters_as_shapes = FALSE,
+textby = "Timepoint_days", ellipseby = NULL, dotsize = 2.5, permanova = TRUE,
+plotcentroids = FALSE, grid = FALSE, forceaspectratio = 1)
 
 dev.off()
 ```
@@ -70,7 +74,12 @@ In order to better evaluate how the microbiomes evolve over time after treatment
 pdf("Example_Ordination_plots.pdf", paper = "a4r")
 #Because plot_Ordination is ggplot2 based, don't forget to print() when using a for loop.
 for (anal in names(expvec_MR50)){
-    print(plot_Ordination(ExpObj = expvec_MR50[[anal]], subsetby = "Timepoint_days", applyfilters = "moderate", algorithm = "tUMAP", distmethod = "bray", compareby = "Treatment", connectby = NULL, connection_orderby = NULL, colourby = "Treatment", shapeby = "Vancomycin_used", use_letters_as_shapes = FALSE, textby = "Mouse_number", ellipseby = NULL, dotsize = 2.5, permanova = TRUE, plotcentroids = TRUE, highlight_centroids = TRUE, show_centroid_distances = TRUE, grid = FALSE, forceaspectratio = 1, addtit = paste("Analysis space:", anal)))
+    print(plot_Ordination(ExpObj = expvec_MR50[[anal]], subsetby = "Timepoint_days", applyfilters = "moderate",
+    algorithm = "tUMAP", distmethod = "bray", compareby = "Treatment", connectby = NULL, connection_orderby = NULL,
+    colourby = "Treatment", shapeby = "Vancomycin_used", use_letters_as_shapes = FALSE, textby = "Mouse_number",
+    ellipseby = NULL, dotsize = 2.5, permanova = TRUE,
+    plotcentroids = TRUE, highlight_centroids = TRUE, show_centroid_distances = TRUE,
+    grid = FALSE, forceaspectratio = 1, addtit = paste("Analysis space:", anal)))
 }
 dev.off()
 ```
@@ -84,7 +93,12 @@ The alpha diversity measures of samples can be easily obtained by using the plot
 ```R
 pdf("Example_Alpha_diversity_plots.pdf", paper = "a4r")
 for (anal in names(expvec_MR50)){
-    print(plot_alpha_diversity(ExpObj = expvec_MR50[[anal]], measures = c("Observed", "Chao1", "InvSimpson", "GeneCount"), stratify_by_kingdoms = TRUE, glomby = NULL, samplesToKeep = NULL, featuresToKeep = NULL, subsetby = "Timepoint_days", compareby = "Treatment", compareby_order = c("none", "vancomycin", "vancomycin+neomycin"), colourby = NULL, shapeby = NULL, fillby = NULL, pairby = NULL, connectby = NULL, facetby = NULL, wrap_facet = FALSE, overlay_boxplot = FALSE, cdict = NULL, addtit = paste("Analysis space:", anal), signiflabel = "p.format", returnstats = FALSE))
+    print(plot_alpha_diversity(ExpObj = expvec_MR50[[anal]], measures = c("Observed", "Chao1", "InvSimpson", "GeneCount"),
+    stratify_by_kingdoms = TRUE, glomby = NULL, samplesToKeep = NULL, featuresToKeep = NULL,
+    subsetby = "Timepoint_days", compareby = "Treatment", compareby_order = c("none", "vancomycin", "vancomycin+neomycin"),
+    colourby = NULL, shapeby = NULL, fillby = NULL, pairby = NULL, connectby = NULL,
+    facetby = NULL, wrap_facet = FALSE, overlay_boxplot = FALSE,
+    addtit = paste("Analysis space:", anal), signiflabel = "p.format", returnstats = FALSE))
 }
 dev.off()
 ```
@@ -152,7 +166,13 @@ Notice that in the example above, on Day 56, the feature "2-methylcitrate dehydr
 
 ```R
 pdf("Example_Functional_Boxplot.pdf", paper = "a4r")
-    plot_relabund_features(ExpObj = expvec_MR50[["Product"]], glomby = NULL, samplesToKeep = subset(pheno, Timepoint_days == "56")[]$Sample, featuresToKeep = "2-methylcitrate dehydratase", subsetby = NULL, compareby = "Treatment", compareby_order = c("none", "vancomycin", "vancomycin+neomycin"), fillby = NULL, shapeby = NULL, facetby = NULL, wrap_facet = FALSE, overlay_boxplot = FALSE, applyfilters = NULL, adjustpval = FALSE, PPM_normalize_to_bases_sequenced = TRUE, stratify_by_taxlevel = "LKT", log2tran_main_plot = FALSE, log2tran_strat_plot = TRUE, class_to_ignore = "N_A", maxnumtaxa = 25, horizontal = TRUE, plot_points_on_taxonomy = TRUE)
+    plot_relabund_features(ExpObj = expvec_MR50[["Product"]], glomby = NULL,
+    samplesToKeep = subset(pheno, Timepoint_days == "56")[]$Sample,
+    featuresToKeep = "2-methylcitrate dehydratase",
+    subsetby = NULL, compareby = "Treatment", compareby_order = c("none", "vancomycin", "vancomycin+neomycin"),
+    fillby = NULL, shapeby = NULL, facetby = NULL, wrap_facet = FALSE, overlay_boxplot = FALSE,
+    applyfilters = NULL, adjustpval = FALSE, PPM_normalize_to_bases_sequenced = TRUE, stratify_by_taxlevel = "LKT",
+    log2tran_main_plot = FALSE, log2tran_strat_plot = TRUE, maxnumtaxa = 25, horizontal = TRUE, plot_points_on_taxonomy = TRUE)
 dev.off()
 ```
 [Example_Functional_Boxplot.pdf](../wiki/pdfs/Example_Functional_Boxplot.pdf)
