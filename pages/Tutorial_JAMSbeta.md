@@ -61,3 +61,15 @@ plot_Ordination(ExpObj = expvec_MR50[["LKT"]], subsetby = NULL, applyfilters = "
 dev.off()
 ```
 [Main_Ordination_plot.pdf](../wiki/pdfs/Main_Ordination_plot.pdf)
+
+In order to better evaluate how the microbiomes evolve over time after treatment, we can use the "subsetby" argument to generate multiple plots, one for each timepoint. Furthermore, we can put everything in a loop and plot using different analysis spaces.
+
+```R
+pdf("Example_Ordination_plots.pdf", paper = "a4r")
+#Because plot_Ordination is ggplot2 based, don't forget to print() when using a for loop.
+for (anal in names(expvec_MR50)){
+    print(plot_Ordination(ExpObj = expvec_MR50[[anal]], subsetby = "Timepoint_days", applyfilters = "moderate", algorithm = "tUMAP", distmethod = "bray", compareby = "Treatment", connectby = NULL, connection_orderby = NULL, colourby = "Treatment", shapeby = "Vancomycin_used", use_letters_as_shapes = FALSE, textby = "Mouse_number", ellipseby = NULL, dotsize = 2.5, permanova = TRUE, plotcentroids = TRUE, highlight_centroids = TRUE, show_centroid_distances = TRUE, grid = FALSE, forceaspectratio = 1, addtit = paste("Analysis space:", anal)))
+}
+dev.off()
+```
+[Example_Ordination_plots.pdf](../wiki/pdfs/Example_Ordination_plots.pdf)
