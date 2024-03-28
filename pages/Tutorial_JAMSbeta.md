@@ -150,7 +150,7 @@ pdf("Example_Gene_Presence_Absence_Heatmap.pdf", paper = "a4r")
     samplesToKeep = Samples_None_Vanco, featuresToKeep = NULL,
     applyfilters = NULL, featcutoff = NULL, GenomeCompletenessCutoff = NULL, PPM_normalize_to_bases_sequenced = TRUE,
     scaled = FALSE,
-    subsetby = "Timepoint", compareby = cmp, invertbinaryorder = FALSE, showonlypbelow = 0.05, adj_pval_for_threshold = FALSE, ntop = NULL,
+    subsetby = "Timepoint", compareby = cmp, invertbinaryorder = FALSE, showonlypbelow = 0.05, adj_pval_for_threshold = TRUE, ntop = NULL,
     colcategories = c("Treatment", "Vancomycin_used", "Neomycin_used"),
     splitcolsby = "Vancomycin_used", column_split_group_order = c("Not_Used", "Used"), ordercolsby = NULL, textby = "Mouse_number",
     cluster_samples_per_heatmap = TRUE, cluster_features_per_heatmap = TRUE,
@@ -162,13 +162,13 @@ dev.off()
 [Example_Gene_Presence_Absence_Heatmap.pdf](../wiki/pdfs/Example_Gene_Presence_Absence_Heatmap.pdf)
 
 
-Notice that in the example above, on Day 56, the feature "2-methylcitrate dehydratase" is conspicuously absent in the vancomycin used group. We can find out which LKTs are responsible for the presence of this gene in samples. We can use the plot_relabund_features function to plot a boxplot of this exact feature (2-methylcitrate dehydratase) across sample groups and then stratify these into the contributing taxa for only this specific functional feature.
+Notice that in the example above, on Day 05, the feature "Dipeptidyl aminopeptidase 4" is conspicuously absent in the vancomycin used group. We can find out which LKTs are responsible for the presence of this gene in samples. We can use the plot_relabund_features function to plot a boxplot of this exact feature (Dipeptidyl aminopeptidase 4) across sample groups and then stratify these into the contributing taxa for only this specific functional feature.
 
 ```R
 pdf("Example_Functional_Boxplot.pdf", paper = "a4r")
     plot_relabund_features(ExpObj = expvec_MR50[["Product"]], glomby = NULL,
-    samplesToKeep = subset(pheno, Timepoint_days == "56")[]$Sample,
-    featuresToKeep = "2-methylcitrate dehydratase",
+    samplesToKeep = subset(pheno, Timepoint_days == "5")[]$Sample,
+    featuresToKeep = "Dipeptidyl aminopeptidase 4",
     subsetby = NULL, compareby = "Treatment", compareby_order = c("none", "vancomycin", "vancomycin+neomycin"),
     fillby = NULL, shapeby = NULL, facetby = NULL, wrap_facet = FALSE, overlay_boxplot = FALSE,
     applyfilters = NULL, adjustpval = FALSE, PPM_normalize_to_bases_sequenced = TRUE, stratify_by_taxlevel = "LKT",
