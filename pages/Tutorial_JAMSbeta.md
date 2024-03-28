@@ -73,3 +73,15 @@ for (anal in names(expvec_MR50)){
 dev.off()
 ```
 [Example_Ordination_plots.pdf](../wiki/pdfs/Example_Ordination_plots.pdf)
+
+#### Alpha diversity plots
+The alpha diversity measures of samples can be easily obtained by using the plot_alpha_diversity function. Putting it in a loop will generate a plethora of useful information regarding alpha diversity.
+
+```R
+pdf("Example_Alpha_diversity_plots.pdf", paper = "a4r")
+for (anal in names(expvec_MR50)){
+    print(plot_alpha_diversity(ExpObj = expvec_MR50[[anal]], measures = c("Observed", "Chao1", "InvSimpson", "GeneCount"), stratify_by_kingdoms = TRUE, glomby = NULL, samplesToKeep = NULL, featuresToKeep = NULL, subsetby = "Timepoint_days", compareby = "Treatment", compareby_order = c("none", "vancomycin", "vancomycin+neomycin"), colourby = NULL, shapeby = NULL, fillby = NULL, pairby = NULL, connectby = NULL, facetby = NULL, wrap_facet = FALSE, overlay_boxplot = FALSE, cdict = NULL, addtit = paste("Analysis space:", anal), signiflabel = "p.format", returnstats = FALSE))
+}
+dev.off()
+```
+[Example_Alpha_diversity_plots.pdf](../wiki/pdfs/Example_Alpha_diversity_plots.pdf)
