@@ -5,7 +5,7 @@
 
 ## A video explanation of the overall functioning of JAMS is now publicly available through the National Cancer Institute's Bioinformatics Training and Education Program (BTEP) and can be accessed here --> [JAMS_BW BTEP video](https://cbiit.webex.com/cbiit/ldr.php?RCID=3c90c9d8f035e3872e73ef543670b272)
 
-JAMS is a package in R for processing "microbiology" sequencing data. This means you can use it, for instance, for the following applications:
+JAMS is a package in R for processing microbiology sequencing data. This means you can use it, for instance, for the following applications:
 
 - Shotgun metagenomic data
 - Shotgun metatranscriptomic data
