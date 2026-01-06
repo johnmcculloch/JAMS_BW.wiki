@@ -57,7 +57,7 @@ Now add these lines to your $HOME/.bash_profile on Biowulf (because who is going
 
 ```bash
 #Source your bash profile
-source ~/.bash_profile
+source $HOME/.bash_profile
 export R_LIBS=/data/$USER/rlibs
 
 #Now each time you want the jams environment type: getjams
