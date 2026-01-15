@@ -48,7 +48,7 @@ rm Miniconda3-latest-Linux-x86_64.sh
 source /data/$USER/conda/etc/profile.d/conda.sh
 
 ##Create your jams conda environment
-conda create --no-channel-priority -c conda-forge -c bioconda -n jams prokka kraken2 spades trimmomatic bowtie2 seqtk bedops sra-tools samtools megahit bedtools bedops=2.4.39 checkm2=1.0.2
+conda create --no-channel-priority -c conda-forge -c bioconda -n jams prokka kraken2 spades trimmomatic=0.39 bowtie2 seqtk bedops sra-tools samtools megahit bedtools bedops=2.4.39 checkm2=1.0.2
 
 ```
 Note: MetaBAT2 is a non-negotiable dependency for JAMS versions > 2.0.0. However, via conda, I was unable to resolve packaging it with checkm2. So, on Biowulf, when running JAMS alpha, we use Biowulf modules R and metabat as dependencies. These are the only two modules which are supposed to be loaded when launching a JAMSalpha run.
