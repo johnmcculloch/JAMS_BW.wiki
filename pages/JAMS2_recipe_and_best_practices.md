@@ -21,7 +21,7 @@ Create this folder in your data folder
 mkdir -p /data/$USER/rlibs
 ```
 
-Add this to your .bash_profile
+Run this line to add this to your .bash_profile
 ```bash
 echo 'export R_LIBS=/data/$USER/rlibs' >> $HOME/.bash_profile
 ```
