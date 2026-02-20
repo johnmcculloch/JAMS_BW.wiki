@@ -6,9 +6,6 @@
 ***
 &nbsp;
 
-&nbsp;
-
-&nbsp;
 
 ## How to get JAMS running on your Local computer
 JAMS_BW assumes basic knowledge of Unix and R, so please seek help if you need so before continuing.
