@@ -1,0 +1,18 @@
+## Getting Started
+- [Home](Home)
+- [JAMS2 Recipe and Best Practices](JAMS2_recipe_and_best_practices)
+
+## Running JAMS
+- [JAMSalpha](JAMSalpha)
+- [JAMSalpha_output](JAMSalpha_output)
+- [JAMSbeta](JAMSbeta)
+- [JAMSjoinlanes](JAMSjoinlanes)
+- [JAMSmakeswarm](JAMSmakeswarm)
+
+## Tutorials & Help
+- [Tutorial: JAMSbeta](Tutorial_JAMSbeta)
+- [FAQ](FAQ)
+
+## Depreciated
+- [Installing JAMS on Biowulf](Installing_JAMS_on_Biowulf)
+- [Installing JAMS on Local Computer](Installing_JAMS_on_local_computer)
