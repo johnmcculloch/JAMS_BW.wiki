@@ -1,9 +1,9 @@
 ## [WARNING]
 > **This page is deprecated and no longer maintained.** You may find this page useful for context, or installing previous versions of JAMS. For current installation and usage instructions, please see the [JAMS2 Recipe and Best Practices](https://github.com/johnmcculloch/JAMS_BW/wiki/JAMS2_recipe_and_best_practices) page.
 
-#
-#
-#
+
+
+
 
 # How to get JAMS running on your Biowulf account
 JAMS_BW assumes basic knowledge of Unix, Biowulf and R, so please see the [Biowulf tutorial](https://hpc.nih.gov/docs/userguide.html) and an [R tutorial](https://cran.r-project.org/doc/contrib/Paradis-rdebuts_en.pdf) for help before attempting installation and use.
