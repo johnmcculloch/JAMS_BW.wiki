@@ -1,6 +1,7 @@
 ## Getting Started
 - [Home](Home)
-- [JAMS2 Recipe and Best Practices](JAMS2_recipe_and_best_practices)
+- [JAMS2 Installation and Best Practices](JAMS2_recipe_and_best_practices)
+- [Installing JAMS on Local Computer](Installing_JAMS_on_local_computer)
 
 ## Running JAMS
 - [JAMSalpha](JAMSalpha)
@@ -15,4 +16,3 @@
 
 ## Depreciated
 - [Installing JAMS on Biowulf](Installing_JAMS_on_Biowulf)
-- [Installing JAMS on Local Computer](Installing_JAMS_on_local_computer)
