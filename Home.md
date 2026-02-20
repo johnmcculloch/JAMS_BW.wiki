@@ -25,4 +25,4 @@ These two phases are dealt with with two separate command-line executables which
 | [<img src="https://github.com/johnmcculloch/JAMS_BW/wiki/wikimedia/JAMSalpha_updateddoodle.png">](https://github.com/johnmcculloch/JAMS_BW/wiki/JAMSalpha) | [<img src="https://github.com/johnmcculloch/JAMS_BW/wiki/wikimedia/JAMSbeta_updatedoodle.png">](https://github.com/johnmcculloch/JAMS_BW/wiki/JAMSbeta) |
 
 
-## Instructions on [how to install JAMS on Biowulf can be found here.](https://github.com/johnmcculloch/JAMS_BW/wiki/Installing_JAMS_on_Biowulf)
+## Instructions on [how to install JAMS on Biowulf can be found here.](https://github.com/johnmcculloch/JAMS_BW/wiki/JAMS2_recipe_and_best_practices)
