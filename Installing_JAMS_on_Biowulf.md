@@ -3,11 +3,11 @@
 
 
 ***
+&nbsp;
 
 
 
-
-# How to get JAMS running on your Biowulf account
+## How to get JAMS running on your Biowulf account
 JAMS_BW assumes basic knowledge of Unix, Biowulf and R, so please see the [Biowulf tutorial](https://hpc.nih.gov/docs/userguide.html) and an [R tutorial](https://cran.r-project.org/doc/contrib/Paradis-rdebuts_en.pdf) for help before attempting installation and use.
 
 
