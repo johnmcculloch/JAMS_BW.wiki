@@ -1,4 +1,4 @@
-## [WARNING]
+# ## ### [WARNING]
 > **This page is deprecated and no longer maintained.** You may find this page useful for context, or installing previous versions of JAMS. For current installation and usage instructions, please see the [JAMS2 Recipe and Best Practices](https://github.com/johnmcculloch/JAMS_BW/wiki/JAMS2_recipe_and_best_practices) page.
 
 
