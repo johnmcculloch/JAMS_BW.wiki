@@ -2,7 +2,9 @@
 > **This page is deprecated and no longer maintained.** You may find this page useful for context, or installing previous versions of JAMS. For current installation and usage instructions, please see the [JAMS2 Recipe and Best Practices](https://github.com/johnmcculloch/JAMS_BW/wiki/JAMS2_recipe_and_best_practices) page.
 
 
+
 ***
+<br><br><br><br>
 
 ## How to get JAMS running on your Local computer
 JAMS_BW assumes basic knowledge of Unix and R, so please seek help if you need so before continuing.
