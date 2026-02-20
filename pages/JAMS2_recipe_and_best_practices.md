@@ -229,4 +229,4 @@ When this runs, all your samples that ran completely will have been transferred 
 
 
 
-For examining results on your local computer with JAMSbeta, please refer to this local installation page: (https://github.com/johnmcculloch/JAMS_BW/wiki/Installing_JAMS_on_local_computer)
+For examining results on your local computer with JAMSbeta, please refer to [this local installation page](https://github.com/johnmcculloch/JAMS_BW/wiki/Installing_JAMS_on_local_computer)
