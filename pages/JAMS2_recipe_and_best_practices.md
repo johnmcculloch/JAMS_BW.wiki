@@ -228,5 +228,6 @@ swarm -g 2 -t 2 --partition=quick --module R -f bankthem.swarm
 When this runs, all your samples that ran completely will have been transferred to the archive. Any samples which, for whatever reason, did not go through, will still appear as a folder on your --origin (/data/$USER/JAMSoutputs/JAMSalpha) folder. Inspect the associated JAMS log files for each botched sample to ascertain what went wrong, and relaunch the samples on a subsequent JAMSalpha swarm. 
 
 
+## JAMS Local Installation
 
-For examining results on your local computer with JAMSbeta, please refer to [this local installation page](https://github.com/johnmcculloch/JAMS_BW/wiki/Installing_JAMS_on_local_computer)
+For installing JAMS to examine results on your local computer with JAMSbeta, please refer to [this installation page](https://github.com/johnmcculloch/JAMS_BW/wiki/Installing_JAMS_on_local_computer)
