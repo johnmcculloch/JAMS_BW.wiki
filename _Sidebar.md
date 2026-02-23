@@ -9,6 +9,7 @@
 - [JAMSbeta](JAMSbeta)
 - [JAMSjoinlanes](JAMSjoinlanes)
 - [JAMSmakeswarm](JAMSmakeswarm)
+- [Exporting Data to Excel](Exporting Data to Excel)
 
 ## Tutorials & Help
 - [Tutorial: JAMSbeta](Tutorial_JAMSbeta)
