@@ -131,12 +131,21 @@ The number of threads for parallel processing can be set by -x. If omitted, it w
 ```bash
 JAMSalpha -x 56 ...
 ```
-###### Uninclude Interpro
-By default, on Biowulf, the predicted proteome of each sample will be functionally annotated using [Interproscan](https://github.com/ebi-pf-team/interproscan/wiki). This is computationally very intensive and on Biowulf, parallel jobs will be automatically launched and their results harvested by JAMSalpha. This is done through the [Interproscan module on NIH HPC](https://hpc.nih.gov/apps/interproscan.html) which allocates jobs to the quick partition. While these jobs are running, JAMSalpha will continue doing other stuff, like getting sequencing coverage depth and blasting specific databases. Usually, the Interproscan jobs will have finished by then and the results harvested and integrated. If the jobs are not yet finished, JAMSalpha will wait 5 minutes and try again. It will do this for up to 50 instances until giving up. If you do not wish to have Interproscan data for a sample, use flag -n to skip it, even if Interproscan is available. Default is to include interpro scan analysis.
+###### Include Interpro
+>[!NOTE] 
+>Since JAMS > 2.0.0, the default option is to **NOT** include InterProScan on a JAMSalpha analysis. Please modify old swarm commands if you wish to include InterProScan.
+
+By default, on Biowulf, the predicted proteome of each sample will **NOT** be functionally annotated using [Interproscan](https://github.com/ebi-pf-team/interproscan/wiki). If you opt to use InterProScan, it is computationally very intensive and on Biowulf, parallel jobs will be automatically launched and their results harvested by JAMSalpha. This is done through the [Interproscan module on NIH HPC](https://hpc.nih.gov/apps/interproscan.html) which allocates jobs to the quick partition. While these jobs are running, JAMSalpha will continue doing other stuff, like getting sequencing coverage depth and blasting specific databases. Usually, the Interproscan jobs will have finished by then and the results harvested and integrated. If the jobs are not yet finished, JAMSalpha will wait 5 minutes and try again. It will do this for up to 50 instances until giving up. If you do wish to have Interproscan data for a sample, use flag -n to include it. Default is to not include interpro scan analysis.
+
 
 ```bash
 JAMSalpha -n ...
 ```
+
+>[!WARNING]
+> If you are using InterProScan (-n) on your JAMSalpha jobs, due to queuing of swarms on the quick partition launched by the InterProScan module of Biowulf, it is NECESSARY to limit the number of JAMSalpha jobs running at the same time (in parallel) to 15. Please note the use of --maxrunning 15 on the swarm launch command. If you are not running InterProScan, capping the maximum number of parallel JAMSalpha runs to 15 is unnecessary.
+
+
 
 ###### Set an Output Directory
 If desired, set output folder. Otherwise, JAMS will automatically use the current directory:
