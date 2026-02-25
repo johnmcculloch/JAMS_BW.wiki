@@ -71,7 +71,7 @@ The JAMS-formatted database is a directory containing all the databases availabl
 
 `JAMSalpha -d /path/to/JAMSdb ...`
 
-Here are links to previous JAMS databases.
+Here are links to the JAMS databases. Most of these are deprecated, but kept available for validation of old results, which may be useful.
 
 | JAMSdb Version | Link to db |  MD5sum | Build date | Kraken2 database size (Gb) |
 | :--------: | :----------- | :----------- | :----------- | :----------- |
