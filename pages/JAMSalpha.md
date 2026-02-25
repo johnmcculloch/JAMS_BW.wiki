@@ -75,6 +75,7 @@ Here are links to previous JAMS databases.
 
 | JAMSdb Version | Link to db |  MD5sum | Build date | Kraken2 database size (Gb) |
 | :--------: | :----------- | :----------- | :----------- | :----------- |
+| JAMSdb202501 (Current)| https://hpc.nih.gov/~mccullochja/JAMSdb202501_196Gb.tar.gz | https://hpc.nih.gov/~mccullochja/JAMSdb202501_196Gb.tar.gz.md5 | January 2025 | 196 Gb
 |JAMSdb202212| https://hpc.nih.gov/~mccullochja/JAMSdb202212.tar.gz | https://hpc.nih.gov/~mccullochja/JAMSdb202212.tar.gz.md5 | December 2022 | 192 Gb
 |JAMSdb202212_48G | https://hpc.nih.gov/~mccullochja/JAMSdb202212_48G.tar.gz | https://hpc.nih.gov/~mccullochja/JAMSdb202212.tar.gz.md5 | December 2022 | 48 Gb
 |JAMSdb202201 | https://hpc.nih.gov/~mccullochja/JAMSdb202201.tar.gz | https://hpc.nih.gov/~mccullochja/JAMSdb202201.tar.gz.md5 | January 2022 | 96 Gb
