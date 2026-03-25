@@ -104,7 +104,7 @@ getjams
 module load R
 module load metabat
 #Now launch the swarm
-swarm -g 246 -t 56 --time 22:00:00  --module R,metabat --gres=lscratch:400 -f JAMStest.swarm
+swarm -g 246 -t 56 --time 22:00:00  --module R,metabat,sratoolkit --gres=lscratch:400 -f JAMStest.swarm
 
 #Follow the jobid submission to its conclusion. If you obtain a .jams file, a project .tar.gz file, a pdf report and a project folder with the SRR16168917 prefix, then you have jams. Read the .log file generated to check all is OK or to figure out why the sample did not go through.
 ```
