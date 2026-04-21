@@ -62,6 +62,8 @@ As you can see from the example above, when we just look at the number of featur
 
 * Have you loaded the jams conda environment before launching your swarm? If not, please enter the command `getjams` and try again.
 
+* Have you loaded the correct modules in your Biowulf session before launching a job? If not, please do `module load R` and `module load metabat` prior to launching a swarm job.
+
 * Have you included the module R and module samtools within your swarm launching commands? If not, please include `--module R,samtools` and launch your swarm again. Check the installation script for some help if needed.
 
 * Launching a bunch of JAMS? Either break up the initial JAMS swarm input to only a couple of lines (15-20 at most) which you can do with the [JAMSmakeswarm](https://github.com/johnmcculloch/JAMS_BW/wiki/JAMSmakeswarm) or include a line within your swarm run to `run 15-20 at a time` at most. Make sure all of the reads you want are also where you are directing your JAMS to!
